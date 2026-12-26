@@ -1,0 +1,577 @@
+'use strict';
+
+const STORAGE_KEY = 'ru-trainer-v1';
+
+const CASE_FORMS = {
+  nom: 'Nominative · кто? что?',
+  gen: 'Genitive · кого? чего?',
+  dat: 'Dative · кому? чему?',
+  acc: 'Accusative · кого? что?',
+  ins: 'Instrumental · кем? чем?',
+  prep: 'Prepositional · о ком? о чём?',
+};
+
+// Word types. To add adjectives later, add another entry here.
+const TYPES = {
+  verb: {
+    label: 'Verb', plural: 'Verbs', jsonKey: 'verbs',
+    lemmaKey: 'infinitive', metaKey: 'aspect',
+    metaOptions: { impf: 'imperfective', pf: 'perfective' },
+    groups: {
+      present: {
+        title: 'Present / Future (pf)',
+        label: w => (w.meta === 'pf' ? 'Future' : 'Present'),
+        forms: { ya: 'я', ty: 'ты', on: 'он / она', my: 'мы', vy: 'вы', oni: 'они' },
+      },
+      past: { title: 'Past', label: 'Past', forms: { m: 'он', f: 'она', n: 'оно', pl: 'они' } },
+      imperative: { title: 'Imperative', label: 'Imperative', forms: { ty: 'ты', vy: 'вы' } },
+    },
+  },
+  noun: {
+    label: 'Noun', plural: 'Nouns', jsonKey: 'nouns',
+    lemmaKey: 'word', metaKey: 'gender',
+    metaOptions: { m: 'masculine', f: 'feminine', n: 'neuter' },
+    groups: {
+      singular: { title: 'Singular cases', label: 'Singular', forms: CASE_FORMS },
+      plural: { title: 'Plural cases', label: 'Plural', forms: CASE_FORMS },
+    },
+  },
+};
+
+// ---------- helpers ----------
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k in el) el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) {
+    if (c != null && c !== false) el.append(c instanceof Node ? c : String(c));
+  }
+  return el;
+}
+
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const stripStress = s => String(s).normalize('NFC').toLowerCase().replace(/[\u0300\u0301]/g, '').replace(/\s+/g, ' ').trim();
+const normalize = s => stripStress(s).replace(/ё/g, 'е');
+
+// Answers may contain alternatives separated by "/", "," or ";".
+function isCorrect(input, answer) {
+  const given = normalize(input);
+  return answer.split(/[\/,;]/).map(normalize).filter(Boolean).includes(given);
+}
+
+function groupLabel(w, g) {
+  const l = TYPES[w.type].groups[g].label;
+  return typeof l === 'function' ? l(w) : l;
+}
+
+function accuracy(w) {
+  let r = 0, x = 0;
+  for (const s of Object.values(w.stats || {})) { r += s.r; x += s.x; }
+  return r + x ? Math.round((100 * r) / (r + x)) + '%' : '';
+}
+
+// ---------- storage ----------
+
+function defaultSettings() {
+  const groups = {};
+  for (const [t, def] of Object.entries(TYPES)) {
+    for (const g of Object.keys(def.groups)) groups[`${t}.${g}`] = true;
+  }
+  return { groups };
+}
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (d && Array.isArray(d.words)) {
+      return { words: d.words, settings: { groups: { ...defaultSettings().groups, ...d.settings?.groups } } };
+    }
+  } catch { /* fall through to empty db */ }
+  return { words: [], settings: defaultSettings() };
+}
+
+const db = load();
+const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+// ---------- JSON import / export ----------
+
+function fromJson(type, o) {
+  const def = TYPES[type];
+  if (!def || !o || typeof o !== 'object') return null;
+  const lemma = String(o[def.lemmaKey] ?? o.lemma ?? '').trim();
+  if (!lemma) return null;
+
+  const forms = {};
+  for (const [g, gd] of Object.entries(def.groups)) {
+    const src = o[g];
+    if (!src || typeof src !== 'object') continue;
+    for (const f of Object.keys(gd.forms)) {
+      const v = Array.isArray(src[f]) ? src[f].join(' / ') : src[f];
+      if (v != null && String(v).trim()) (forms[g] ||= {})[f] = String(v).trim();
+    }
+  }
+
+  const w = {
+    type,
+    lemma,
+    translation: String(o.translation ?? '').trim(),
+    meta: Object.hasOwn(def.metaOptions, o[def.metaKey]) ? o[def.metaKey] : '',
+    forms,
+  };
+  if (o.stats && typeof o.stats === 'object') {
+    w.stats = {};
+    for (const [k, s] of Object.entries(o.stats)) {
+      if (Number.isFinite(s?.r) && Number.isFinite(s?.x)) w.stats[k] = { r: s.r, x: s.x };
+    }
+  }
+  return w;
+}
+
+function toJson(w) {
+  const def = TYPES[w.type];
+  const o = { [def.lemmaKey]: w.lemma, translation: w.translation };
+  if (w.meta) o[def.metaKey] = w.meta;
+  Object.assign(o, w.forms);
+  if (Object.keys(w.stats || {}).length) o.stats = w.stats;
+  return o;
+}
+
+function importJson(data) {
+  const items = [];
+  if (Array.isArray(data)) {
+    items.push(...data.map(o => [o?.type, o]));
+  } else if (data && typeof data === 'object') {
+    for (const [t, def] of Object.entries(TYPES)) {
+      if (Array.isArray(data[def.jsonKey])) items.push(...data[def.jsonKey].map(o => [t, o]));
+    }
+  }
+  if (!items.length) throw new Error('No "verbs" or "nouns" arrays found.');
+
+  let added = 0, updated = 0, skipped = 0;
+  for (const [t, o] of items) {
+    const w = fromJson(t, o);
+    if (!w) { skipped++; continue; }
+    const ex = db.words.find(x => x.type === w.type && stripStress(x.lemma) === stripStress(w.lemma));
+    if (ex) {
+      ex.lemma = w.lemma;
+      ex.translation = w.translation || ex.translation;
+      ex.meta = w.meta || ex.meta;
+      ex.forms = w.forms;
+      if (w.stats) ex.stats = w.stats;
+      updated++;
+    } else {
+      db.words.push({ id: uid(), ...w, stats: w.stats || {} });
+      added++;
+    }
+  }
+  save();
+  return { added, updated, skipped };
+}
+
+async function exportJson() {
+  const data = {};
+  for (const [t, def] of Object.entries(TYPES)) {
+    data[def.jsonKey] = db.words.filter(w => w.type === t).map(toJson);
+  }
+  const name = `russian-words-${new Date().toISOString().slice(0, 10)}.json`;
+  const file = new File([JSON.stringify(data, null, 2)], name, { type: 'application/json' });
+
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = h('a', { href: URL.createObjectURL(file), download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ---------- navigation ----------
+
+const $main = document.getElementById('main');
+const setTitle = t => { document.getElementById('title').textContent = t; };
+
+function show(view, arg) {
+  const tab = view === 'edit' ? 'words' : view;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === tab));
+  $main.replaceChildren();
+  window.scrollTo(0, 0);
+  VIEWS[view](arg);
+}
+
+// ---------- practice ----------
+
+const session = { right: 0, total: 0 };
+
+function buildPool() {
+  const pool = [];
+  for (const w of db.words) {
+    const def = TYPES[w.type];
+    if (!def) continue;
+    for (const [g, gd] of Object.entries(def.groups)) {
+      if (!db.settings.groups[`${w.type}.${g}`]) continue;
+      for (const f of Object.keys(gd.forms)) {
+        if (w.forms[g]?.[f]) pool.push({ w, g, f });
+      }
+    }
+  }
+  return pool;
+}
+
+// Weighted random pick: forms you get wrong come up more often.
+function pick(pool, prev) {
+  let cands = pool;
+  if (prev) {
+    const otherWords = pool.filter(p => p.w !== prev.w);
+    cands = otherWords.length ? otherWords : pool.filter(p => p.g !== prev.g || p.f !== prev.f);
+    if (!cands.length) cands = pool;
+  }
+  const weights = cands.map(({ w, g, f }) => {
+    const s = w.stats?.[`${g}.${f}`];
+    return s ? (2 * s.x + 1) / (s.r + 1) : 2;
+  });
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < cands.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return cands[i];
+  }
+  return cands[cands.length - 1];
+}
+
+function formTable(w, g, hiForm) {
+  const gd = TYPES[w.type].groups[g];
+  return h('table', { class: 'forms' },
+    h('caption', null, groupLabel(w, g)),
+    Object.entries(gd.forms).map(([k, label]) =>
+      h('tr', { class: k === hiForm ? 'hi' : '' },
+        h('th', null, label),
+        h('td', { lang: 'ru' }, w.forms[g]?.[k] || '—'))));
+}
+
+function renderPractice() {
+  setTitle('Practice');
+  let current = null;
+
+  const settings = h('details', { class: 'card settings' },
+    h('summary', null, 'What to practise'),
+    Object.entries(TYPES).map(([t, def]) =>
+      h('fieldset', null,
+        h('legend', null, def.plural),
+        Object.entries(def.groups).map(([g, gd]) => {
+          const key = `${t}.${g}`;
+          return h('label', { class: 'check' },
+            h('input', {
+              type: 'checkbox',
+              checked: !!db.settings.groups[key],
+              onchange: e => { db.settings.groups[key] = e.target.checked; save(); next(); },
+            }),
+            gd.title);
+        }))));
+
+  const score = h('div', { class: 'score' });
+  const info = h('div', { class: 'info' });
+  const lemma = h('div', { class: 'lemma', lang: 'ru' });
+  const translation = h('div', { class: 'translation' });
+  const prompt = h('div', { class: 'prompt', lang: 'ru' });
+  const input = h('input', {
+    type: 'text', lang: 'ru', autocomplete: 'off', autocapitalize: 'off',
+    autocorrect: 'off', spellcheck: false, enterkeyhint: 'go', placeholder: 'Type the form…',
+  });
+  const checkBtn = h('button', { type: 'submit', class: 'primary' }, 'Check');
+  const revealBtn = h('button', { type: 'button', onclick: () => current && !current.answered && check(true) }, 'Show answer');
+  const feedback = h('div', { class: 'feedback' });
+  const form = h('form', {
+    class: 'answer',
+    onsubmit: e => {
+      e.preventDefault();
+      if (!current) return;
+      current.answered ? next() : check(false);
+    },
+  }, input, h('div', { class: 'row' }, revealBtn, checkBtn));
+
+  const card = h('div', { class: 'card' }, info, lemma, translation, prompt, form, feedback);
+  const empty = h('div', { class: 'card' });
+
+  const updateScore = () => {
+    score.textContent = session.total ? `Session: ${session.right} / ${session.total}` : '';
+  };
+
+  function next() {
+    const pool = buildPool();
+    if (!pool.length) {
+      current = null;
+      card.hidden = true;
+      empty.hidden = false;
+      empty.replaceChildren(db.words.length
+        ? h('p', null, 'Nothing to practise with the current selection. Choose more categories above, or add forms to your words.')
+        : h('div', null,
+            h('p', null, 'No words yet. Add some yourself or load the sample list.'),
+            h('div', { class: 'row' },
+              h('button', { onclick: () => show('words') }, 'Words'),
+              h('button', { class: 'primary', onclick: () => show('data') }, 'Import'))));
+      return;
+    }
+    current = { ...pick(pool, current), answered: false };
+    const { w, g, f } = current;
+    const def = TYPES[w.type];
+
+    card.hidden = false;
+    empty.hidden = true;
+    info.textContent = [def.label, def.metaOptions[w.meta], groupLabel(w, g)].filter(Boolean).join(' · ');
+    lemma.textContent = w.lemma;
+    translation.textContent = w.translation;
+    prompt.replaceChildren(
+      w.type === 'verb'
+        ? h('span', null, h('b', null, def.groups[g].forms[f]), ' …')
+        : h('span', null, h('b', null, def.groups[g].forms[f]), ` (${groupLabel(w, g).toLowerCase()})`));
+    input.value = '';
+    feedback.replaceChildren();
+    checkBtn.textContent = 'Check';
+    revealBtn.hidden = false;
+    input.focus();
+  }
+
+  function check(giveUp) {
+    if (!giveUp && !input.value.trim()) return;
+    const { w, g, f } = current;
+    const answer = w.forms[g][f];
+    const ok = !giveUp && isCorrect(input.value, answer);
+
+    w.stats ||= {};
+    const s = (w.stats[`${g}.${f}`] ||= { r: 0, x: 0 });
+    ok ? s.r++ : s.x++;
+    save();
+    session.total++;
+    if (ok) session.right++;
+    updateScore();
+
+    current.answered = true;
+    checkBtn.textContent = 'Next';
+    revealBtn.hidden = true;
+    feedback.replaceChildren(
+      h('div', { class: `verdict ${ok ? 'ok' : 'err'}` }, ok ? '✓ Correct' : giveUp ? 'Answer:' : '✗ Not quite'),
+      ok ? null : h('div', { class: 'correct', lang: 'ru' }, answer),
+      formTable(w, g, f));
+  }
+
+  $main.append(settings, score, card, empty);
+  updateScore();
+  next();
+}
+
+// ---------- word list ----------
+
+function renderWords() {
+  setTitle('Words');
+  const search = h('input', { type: 'search', placeholder: 'Search…', oninput: () => fill() });
+  const list = h('div');
+
+  function fill() {
+    const q = normalize(search.value);
+    list.replaceChildren();
+    for (const [t, def] of Object.entries(TYPES)) {
+      const words = db.words
+        .filter(w => w.type === t && (!q || normalize(w.lemma).includes(q) || normalize(w.translation).includes(q)))
+        .sort((a, b) => stripStress(a.lemma).localeCompare(stripStress(b.lemma), 'ru'));
+      list.append(h('h2', null, `${def.plural} (${words.length})`));
+      if (!words.length) {
+        list.append(h('p', { class: 'muted' }, 'None'));
+        continue;
+      }
+      list.append(h('ul', { class: 'list' }, words.map(w =>
+        h('li', { onclick: () => show('edit', w.id) },
+          h('span', { class: 'lemma-sm', lang: 'ru' }, w.lemma),
+          h('span', { class: 'tr' }, w.translation),
+          h('span', { class: 'acc' }, accuracy(w))))));
+    }
+  }
+
+  $main.append(h('div', { class: 'row' }, search, h('button', { class: 'primary', onclick: () => show('edit') }, '+ Add')), list);
+  fill();
+}
+
+// ---------- add / edit ----------
+
+function renderEdit(id) {
+  const existing = db.words.find(w => w.id === id);
+  setTitle(existing ? 'Edit word' : 'Add word');
+  let type = existing?.type || 'verb';
+  const host = h('div');
+
+  const field = (label, control) => h('label', { class: 'field' }, h('span', null, label), control);
+  const ruInput = (name, value) => h('input', {
+    type: 'text', name, value: value || '', lang: 'ru',
+    autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: false,
+  });
+
+  function build() {
+    const def = TYPES[type];
+    const w = existing || { lemma: '', translation: '', meta: '', forms: {} };
+
+    const form = h('form', { class: 'card', onsubmit: e => { e.preventDefault(); submit(form); } },
+      existing
+        ? null
+        : field('Type', h('select', { onchange: e => { type = e.target.value; build(); } },
+            Object.entries(TYPES).map(([t, d]) => h('option', { value: t, selected: t === type }, d.label)))),
+      field(def.lemmaKey === 'infinitive' ? 'Infinitive' : 'Nominative singular', ruInput('lemma', w.lemma)),
+      field('Translation', h('input', { type: 'text', name: 'translation', value: w.translation })),
+      field(def.metaKey[0].toUpperCase() + def.metaKey.slice(1),
+        h('select', { name: 'meta' },
+          h('option', { value: '' }, '—'),
+          Object.entries(def.metaOptions).map(([k, v]) => h('option', { value: k, selected: k === w.meta }, v)))),
+      Object.entries(def.groups).map(([g, gd]) =>
+        h('fieldset', { class: 'group' },
+          h('legend', null, gd.title),
+          Object.entries(gd.forms).map(([f, label]) => field(label, ruInput(`${g}.${f}`, w.forms[g]?.[f]))))),
+      h('p', { class: 'muted' }, 'Tip: separate alternative answers with "/". Stress marks (á) are ignored when checking.'),
+      h('div', { class: 'row end' },
+        existing ? h('button', { type: 'button', class: 'danger', onclick: remove }, 'Delete') : null,
+        h('button', { type: 'button', onclick: () => show('words') }, 'Cancel'),
+        h('button', { type: 'submit', class: 'primary' }, 'Save')));
+
+    host.replaceChildren(form);
+  }
+
+  function submit(form) {
+    const fd = new FormData(form);
+    const lemma = String(fd.get('lemma') || '').trim();
+    if (!lemma) { alert('Please enter the dictionary form.'); return; }
+
+    const forms = {};
+    for (const [g, gd] of Object.entries(TYPES[type].groups)) {
+      for (const f of Object.keys(gd.forms)) {
+        const v = String(fd.get(`${g}.${f}`) || '').trim();
+        if (v) (forms[g] ||= {})[f] = v;
+      }
+    }
+    const data = { type, lemma, translation: String(fd.get('translation') || '').trim(), meta: String(fd.get('meta') || ''), forms };
+
+    if (existing) Object.assign(existing, data);
+    else db.words.push({ id: uid(), stats: {}, ...data });
+    save();
+    show('words');
+  }
+
+  function remove() {
+    if (!confirm(`Delete "${existing.lemma}"?`)) return;
+    db.words = db.words.filter(w => w !== existing);
+    save();
+    show('words');
+  }
+
+  $main.append(host);
+  build();
+}
+
+// ---------- import / export ----------
+
+const FORMAT_EXAMPLE = `{
+  "verbs": [
+    {
+      "infinitive": "читать",
+      "translation": "to read",
+      "aspect": "impf",
+      "present": { "ya": "читаю", "ty": "читаешь", "on": "читает",
+                   "my": "читаем", "vy": "читаете", "oni": "читают" },
+      "past": { "m": "читал", "f": "читала", "n": "читало", "pl": "читали" },
+      "imperative": { "ty": "читай", "vy": "читайте" }
+    }
+  ],
+  "nouns": [
+    {
+      "word": "книга",
+      "translation": "book",
+      "gender": "f",
+      "singular": { "nom": "книга", "gen": "книги", "dat": "книге",
+                    "acc": "книгу", "ins": "книгой", "prep": "книге" },
+      "plural":   { "nom": "книги", "gen": "книг", "dat": "книгам",
+                    "acc": "книги", "ins": "книгами", "prep": "книгах" }
+    }
+  ]
+}`;
+
+function renderData() {
+  setTitle('Import / Export');
+  const msg = h('p', { class: 'msg' });
+  const report = (text, ok) => { msg.textContent = text; msg.className = `msg ${ok ? 'ok' : 'err'}`; };
+
+  function doImport(text) {
+    try {
+      const r = importJson(JSON.parse(text));
+      report(`Imported: ${r.added} new, ${r.updated} updated${r.skipped ? `, ${r.skipped} skipped (missing word)` : ''}.`, true);
+    } catch (err) {
+      report(`Import failed: ${err.message}`, false);
+    }
+  }
+
+  const file = h('input', {
+    type: 'file', accept: '.json,application/json',
+    onchange: async () => {
+      const f = file.files[0];
+      if (f) doImport(await f.text());
+      file.value = '';
+    },
+  });
+  const paste = h('textarea', { rows: 8, placeholder: 'Paste JSON here…', spellcheck: false, autocapitalize: 'off', autocorrect: 'off' });
+
+  $main.append(
+    h('div', { class: 'card stack' },
+      h('h2', null, 'Import'),
+      h('p', { class: 'muted' }, 'Words with the same dictionary form are updated, others are added.'),
+      file,
+      paste,
+      h('div', { class: 'row end' }, h('button', { class: 'primary', onclick: () => doImport(paste.value) }, 'Import pasted JSON')),
+      msg),
+    h('div', { class: 'card stack' },
+      h('h2', null, 'Export / backup'),
+      h('p', { class: 'muted' }, 'Exports all words incl. your practice statistics in the same JSON format.'),
+      h('button', { onclick: exportJson }, 'Export JSON')),
+    h('div', { class: 'card stack' },
+      h('h2', null, 'Sample words'),
+      h('button', {
+        onclick: async () => {
+          try { doImport(await (await fetch('sample-words.json')).text()); }
+          catch (err) { report(`Could not load samples: ${err.message}`, false); }
+        },
+      }, 'Load sample verbs & nouns')),
+    h('div', { class: 'card stack' },
+      h('h2', null, 'Reset'),
+      h('div', { class: 'row' },
+        h('button', {
+          onclick: () => {
+            if (!confirm('Reset all practice statistics?')) return;
+            db.words.forEach(w => { w.stats = {}; });
+            save();
+            report('Statistics reset.', true);
+          },
+        }, 'Reset statistics'),
+        h('button', {
+          class: 'danger',
+          onclick: () => {
+            if (!confirm('Delete ALL words? Export a backup first if unsure.')) return;
+            db.words = [];
+            save();
+            report('All words deleted.', true);
+          },
+        }, 'Delete all words'))),
+    h('div', { class: 'card' },
+      h('h2', null, 'JSON format'),
+      h('p', { class: 'muted' }, 'aspect: impf | pf · gender: m | f | n · every form is optional. A form can be a string ("годом / годами") or an array.'),
+      h('pre', null, FORMAT_EXAMPLE)));
+}
+
+// ---------- init ----------
+
+const VIEWS = { practice: renderPractice, words: renderWords, edit: renderEdit, data: renderData };
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+show('practice');
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

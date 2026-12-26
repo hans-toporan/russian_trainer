@@ -1,0 +1,66 @@
+{
+  "verbs": [
+    {
+      "infinitive": "читать", "translation": "to read", "aspect": "impf",
+      "present": { "ya": "читаю", "ty": "читаешь", "on": "читает", "my": "читаем", "vy": "читаете", "oni": "читают" },
+      "past": { "m": "читал", "f": "читала", "n": "читало", "pl": "читали" },
+      "imperative": { "ty": "читай", "vy": "читайте" }
+    },
+    {
+      "infinitive": "говорить", "translation": "to speak, to say", "aspect": "impf",
+      "present": { "ya": "говорю", "ty": "говоришь", "on": "говорит", "my": "говорим", "vy": "говорите", "oni": "говорят" },
+      "past": { "m": "говорил", "f": "говорила", "n": "говорило", "pl": "говорили" },
+      "imperative": { "ty": "говори", "vy": "говорите" }
+    },
+    {
+      "infinitive": "писать", "translation": "to write", "aspect": "impf",
+      "present": { "ya": "пишу", "ty": "пишешь", "on": "пишет", "my": "пишем", "vy": "пишете", "oni": "пишут" },
+      "past": { "m": "писал", "f": "писала", "n": "писало", "pl": "писали" },
+      "imperative": { "ty": "пиши", "vy": "пишите" }
+    },
+    {
+      "infinitive": "идти", "translation": "to go (on foot)", "aspect": "impf",
+      "present": { "ya": "иду", "ty": "идёшь", "on": "идёт", "my": "идём", "vy": "идёте", "oni": "идут" },
+      "past": { "m": "шёл", "f": "шла", "n": "шло", "pl": "шли" },
+      "imperative": { "ty": "иди", "vy": "идите" }
+    },
+    {
+      "infinitive": "хотеть", "translation": "to want", "aspect": "impf",
+      "present": { "ya": "хочу", "ty": "хочешь", "on": "хочет", "my": "хотим", "vy": "хотите", "oni": "хотят" },
+      "past": { "m": "хотел", "f": "хотела", "n": "хотело", "pl": "хотели" }
+    },
+    {
+      "infinitive": "сказать", "translation": "to say (pf)", "aspect": "pf",
+      "present": { "ya": "скажу", "ty": "скажешь", "on": "скажет", "my": "скажем", "vy": "скажете", "oni": "скажут" },
+      "past": { "m": "сказал", "f": "сказала", "n": "сказало", "pl": "сказали" },
+      "imperative": { "ty": "скажи", "vy": "скажите" }
+    }
+  ],
+  "nouns": [
+    {
+      "word": "книга", "translation": "book", "gender": "f",
+      "singular": { "nom": "книга", "gen": "книги", "dat": "книге", "acc": "книгу", "ins": "книгой", "prep": "книге" },
+      "plural": { "nom": "книги", "gen": "книг", "dat": "книгам", "acc": "книги", "ins": "книгами", "prep": "книгах" }
+    },
+    {
+      "word": "стол", "translation": "table", "gender": "m",
+      "singular": { "nom": "стол", "gen": "стола", "dat": "столу", "acc": "стол", "ins": "столом", "prep": "столе" },
+      "plural": { "nom": "столы", "gen": "столов", "dat": "столам", "acc": "столы", "ins": "столами", "prep": "столах" }
+    },
+    {
+      "word": "окно", "translation": "window", "gender": "n",
+      "singular": { "nom": "окно", "gen": "окна", "dat": "окну", "acc": "окно", "ins": "окном", "prep": "окне" },
+      "plural": { "nom": "окна", "gen": "окон", "dat": "окнам", "acc": "окна", "ins": "окнами", "prep": "окнах" }
+    },
+    {
+      "word": "друг", "translation": "friend", "gender": "m",
+      "singular": { "nom": "друг", "gen": "друга", "dat": "другу", "acc": "друга", "ins": "другом", "prep": "друге" },
+      "plural": { "nom": "друзья", "gen": "друзей", "dat": "друзьям", "acc": "друзей", "ins": "друзьями", "prep": "друзьях" }
+    },
+    {
+      "word": "время", "translation": "time", "gender": "n",
+      "singular": { "nom": "время", "gen": "времени", "dat": "времени", "acc": "время", "ins": "временем", "prep": "времени" },
+      "plural": { "nom": "времена", "gen": "времён", "dat": "временам", "acc": "времена", "ins": "временами", "prep": "временах" }
+    }
+  ]
+}
