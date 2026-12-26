@@ -19,10 +19,75 @@
       "imperative": { "ty": "пиши", "vy": "пишите" }
     },
     {
-      "infinitive": "идти", "translation": "to go (on foot)", "aspect": "impf",
+      "infinitive": "идти", "translation": "to walk, to go on foot (unidirectional)", "aspect": "impf",
       "present": { "ya": "иду", "ty": "идёшь", "on": "идёт", "my": "идём", "vy": "идёте", "oni": "идут" },
       "past": { "m": "шёл", "f": "шла", "n": "шло", "pl": "шли" },
       "imperative": { "ty": "иди", "vy": "идите" }
+    },
+    {
+      "infinitive": "ходить", "translation": "to walk, to go on foot (multidirectional)", "aspect": "impf",
+      "present": { "ya": "хожу", "ty": "ходишь", "on": "ходит", "my": "ходим", "vy": "ходите", "oni": "ходят" },
+      "past": { "m": "ходил", "f": "ходила", "n": "ходило", "pl": "ходили" },
+      "imperative": { "ty": "ходи", "vy": "ходите" }
+    },
+    {
+      "infinitive": "бежать", "translation": "to run (unidirectional)", "aspect": "impf",
+      "present": { "ya": "бегу", "ty": "бежишь", "on": "бежит", "my": "бежим", "vy": "бежите", "oni": "бегут" },
+      "past": { "m": "бежал", "f": "бежала", "n": "бежало", "pl": "бежали" },
+      "imperative": { "ty": "беги", "vy": "бегите" }
+    },
+    {
+      "infinitive": "бегать", "translation": "to run (multidirectional)", "aspect": "impf",
+      "present": { "ya": "бегаю", "ty": "бегаешь", "on": "бегает", "my": "бегаем", "vy": "бегаете", "oni": "бегают" },
+      "past": { "m": "бегал", "f": "бегала", "n": "бегало", "pl": "бегали" },
+      "imperative": { "ty": "бегай", "vy": "бегайте" }
+    },
+    {
+      "infinitive": "ехать", "translation": "to go by vehicle (unidirectional)", "aspect": "impf",
+      "present": { "ya": "еду", "ty": "едешь", "on": "едет", "my": "едем", "vy": "едете", "oni": "едут" },
+      "past": { "m": "ехал", "f": "ехала", "n": "ехало", "pl": "ехали" }
+    },
+    {
+      "infinitive": "ездить", "translation": "to go by vehicle (multidirectional)", "aspect": "impf",
+      "present": { "ya": "езжу", "ty": "ездишь", "on": "ездит", "my": "ездим", "vy": "ездите", "oni": "ездят" },
+      "past": { "m": "ездил", "f": "ездила", "n": "ездило", "pl": "ездили" },
+      "imperative": { "ty": "езди", "vy": "ездите" }
+    },
+    {
+      "infinitive": "плыть", "translation": "to swim (unidirectional)", "aspect": "impf",
+      "present": { "ya": "плыву", "ty": "плывёшь", "on": "плывёт", "my": "плывём", "vy": "плывёте", "oni": "плывут" },
+      "past": { "m": "плыл", "f": "плыла", "n": "плыло", "pl": "плыли" },
+      "imperative": { "ty": "плыви", "vy": "плывите" }
+    },
+    {
+      "infinitive": "плавать", "translation": "to swim (multidirectional)", "aspect": "impf",
+      "present": { "ya": "плаваю", "ty": "плаваешь", "on": "плавает", "my": "плаваем", "vy": "плаваете", "oni": "плавают" },
+      "past": { "m": "плавал", "f": "плавала", "n": "плавало", "pl": "плавали" },
+      "imperative": { "ty": "плавай", "vy": "плавайте" }
+    },
+    {
+      "infinitive": "вести", "translation": "to lead (unidirectional)", "aspect": "impf",
+      "present": { "ya": "веду", "ty": "ведёшь", "on": "ведёт", "my": "ведём", "vy": "ведёте", "oni": "ведут" },
+      "past": { "m": "вёл", "f": "вела", "n": "вело", "pl": "вели" },
+      "imperative": { "ty": "веди", "vy": "ведите" }
+    },
+    {
+      "infinitive": "водить", "translation": "to lead (multidirectional)", "aspect": "impf",
+      "present": { "ya": "вожу", "ty": "водишь", "on": "водит", "my": "водим", "vy": "водите", "oni": "водят" },
+      "past": { "m": "водил", "f": "водила", "n": "водило", "pl": "водили" },
+      "imperative": { "ty": "води", "vy": "водите" }
+    },
+    {
+      "infinitive": "везти", "translation": "to transport (unidirectional)", "aspect": "impf",
+      "present": { "ya": "везу", "ty": "везёшь", "on": "везёт", "my": "везём", "vy": "везёте", "oni": "везут" },
+      "past": { "m": "вёз", "f": "везла", "n": "везло", "pl": "везли" },
+      "imperative": { "ty": "вези", "vy": "везите" }
+    },
+    {
+      "infinitive": "возить", "translation": "to transport (multidirectional)", "aspect": "impf",
+      "present": { "ya": "вожу", "ty": "возишь", "on": "возит", "my": "возим", "vy": "возите", "oni": "возят" },
+      "past": { "m": "возил", "f": "возила", "n": "возило", "pl": "возили" },
+      "imperative": { "ty": "вози", "vy": "возите" }
     },
     {
       "infinitive": "хотеть", "translation": "to want", "aspect": "impf",
