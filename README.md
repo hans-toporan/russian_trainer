@@ -27,15 +27,26 @@ The **Practice** tab asks you for one form of one word at a time.
   - stress marks (e.g. `пи́шет` = `пишет`)
   - the difference between **ё** and **е** (e.g. `идёт` = `идет`)
 - **Alternative answers**: if a form is stored as `годом / годами` (separated by `/`, `,` or `;`), any of the alternatives is accepted.
-- **Smart repetition**: questions are picked at random, weighted by your history:
+- **Smart repetition** (*Random* mode): questions are picked at random, weighted by your history:
   - forms you have never seen come up often,
   - forms you got wrong come up much more often,
   - forms you keep getting right come up less often,
   - the same word is not asked twice in a row (if other words are available).
-- **Session score**: "Session: 7 / 10" at the top counts your answers since the app was opened.
-- **What to practise**: open the *What to practise* panel to choose the categories:
-  - Verbs: *Present / Future*, *Past*, *Imperative*
-  - Nouns: *Singular cases*, *Plural cases*
+- **In order mode**: goes through the active words one by one (verbs first, then nouns, alphabetically) and asks every selected form of each word in table order (я, ты, он …).
+  - A progress line shows e.g. *Word 3/10 · 17/120 · Round: 14 / 16*.
+  - After an answer, the table only shows forms up to the current one, so upcoming answers are not given away.
+  - At the end a *Round complete* summary is shown with *Start again*. *Restart round* starts over at any time.
+  - Your position is kept when you switch tabs. If you change words or categories mid-round, the round continues with the next remaining question.
+- **Scores**:
+  - **Session** ("Session: 7 / 10") counts all answers since the app was opened, in both modes. It is not reset by changing mode or words.
+  - **Round** (In order mode only) counts the answers in the current round and resets when a new round starts.
+  - **Per-form statistics** (accuracy in the Words list, weighting in Random mode) are updated in both modes and saved.
+- **What to practise**: open the *What to practise* panel to choose:
+  - the **mode**: *Random* or *In order*
+  - which **words** are active (shows "X of Y active", *Choose words* opens the Words tab)
+  - the categories:
+    - Verbs: *Present / Future*, *Past*, *Imperative*
+    - Nouns: *Singular cases*, *Plural cases*
 
   The selection is remembered. Forms that are empty for a word are skipped.
 
@@ -44,6 +55,9 @@ The **Practice** tab asks you for one form of one word at a time.
 The **Words** tab lists all words, grouped into *Verbs* and *Nouns* and sorted alphabetically.
 
 - **Search** by Russian word or translation (stress marks and ё/е are ignored).
+- **Active words**: tick or untick the checkbox next to a word to include or exclude it from practice. Inactive words are greyed out. The headings show e.g. *Verbs (3/12 active)*.
+- **All / None** next to each heading activates or deactivates all words shown, so combined with search you can toggle a filtered subset.
+- New and imported words are active by default. Re-importing a word keeps its active setting.
 - Each word shows its **accuracy** (percentage of correct answers over all its forms).
 - **+ Add** opens a form to add a word by hand:
   - choose the type (Verb / Noun)
@@ -118,6 +132,7 @@ Notes:
 - Stress marks (U+0301, e.g. `чита́ть`) are allowed, are displayed, and are ignored when checking.
 - You can also import a plain array where each item has `"type": "verb"` or `"type": "noun"`.
 - Exported files also contain a `stats` object per word. It is optional on import.
+- The active/inactive setting is stored on the device only and is not exported.
 
 ---
 
@@ -147,6 +162,14 @@ Notes:
 ## Extending (e.g. adjectives)
 
 All word types are defined in the `TYPES` object at the top of `app.js`. Adding adjectives means adding one entry there (dictionary-form key, JSON key and form groups such as masculine/feminine/neuter/plural × cases). The edit form, practice, tables and import/export use that definition automatically.
+
+## Running locally
+
+The service worker needs `http://` (not `file://`), so serve the folder with any static server, e.g.:
+
+```powershell
+npx serve .
+```
 
 ## Updating the app
 

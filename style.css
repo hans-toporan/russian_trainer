@@ -105,7 +105,10 @@ textarea { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
 .check { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
 .check input { width: 20px; height: 20px; }
 
-.score { text-align: right; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.score { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; margin-bottom: 6px; min-height: 20px; }
+.score > :last-child { margin-left: auto; }
+button.small { padding: 4px 10px; font-size: 14px; }
+.grow { flex: 1; }
 .info { color: var(--muted); font-size: 14px; }
 .lemma { font-size: 30px; font-weight: 600; margin: 4px 0 0; }
 .translation { color: var(--muted); }
@@ -133,6 +136,11 @@ ul.list li:first-child { border-top: 0; }
 ul.list .lemma-sm { font-weight: 600; }
 ul.list .tr { flex: 1; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 ul.list .acc { color: var(--muted); font-size: 14px; }
+ul.list li { align-items: center; }
+ul.list li input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex: none; }
+ul.list li.inactive .lemma-sm, ul.list li.inactive .tr { opacity: 0.45; }
+.list-head { margin: 18px 4px 8px; }
+.list-head h2 { flex: 1; margin: 0; }
 
 label.field { display: block; margin-bottom: 10px; }
 label.field > span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }

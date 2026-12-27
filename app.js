@@ -58,6 +58,15 @@ function h(tag, props, ...kids) {
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const stripStress = s => String(s).normalize('NFC').toLowerCase().replace(/[\u0300\u0301]/g, '').replace(/\s+/g, ' ').trim();
 const normalize = s => stripStress(s).replace(/ё/g, 'е');
+const byLemma = (a, b) => stripStress(a.lemma).localeCompare(stripStress(b.lemma), 'ru');
+
+function setActive(words, on) {
+  for (const w of words) {
+    if (on) delete w.inactive;
+    else w.inactive = true;
+  }
+  save();
+}
 
 // Answers may contain alternatives separated by "/", "," or ";".
 function isCorrect(input, answer) {
@@ -83,14 +92,20 @@ function defaultSettings() {
   for (const [t, def] of Object.entries(TYPES)) {
     for (const g of Object.keys(def.groups)) groups[`${t}.${g}`] = true;
   }
-  return { groups };
+  return { groups, mode: 'random' };
 }
 
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (d && Array.isArray(d.words)) {
-      return { words: d.words, settings: { groups: { ...defaultSettings().groups, ...d.settings?.groups } } };
+      return {
+        words: d.words,
+        settings: {
+          groups: { ...defaultSettings().groups, ...d.settings?.groups },
+          mode: d.settings?.mode === 'seq' ? 'seq' : 'random',
+        },
+      };
     }
   } catch { /* fall through to empty db */ }
   return { words: [], settings: defaultSettings() };
@@ -208,21 +223,41 @@ function show(view, arg) {
 
 // ---------- practice ----------
 
-const session = { right: 0, total: 0 };
+// right/total: whole sitting, all modes. seq: the current in-order round.
+const session = { right: 0, total: 0, seq: { keys: null, i: 0, right: 0, total: 0 } };
 
+// Ordered by type, then alphabetically, then group/form order, so "in order" mode walks each word's forms.
 function buildPool() {
   const pool = [];
-  for (const w of db.words) {
-    const def = TYPES[w.type];
-    if (!def) continue;
-    for (const [g, gd] of Object.entries(def.groups)) {
-      if (!db.settings.groups[`${w.type}.${g}`]) continue;
-      for (const f of Object.keys(gd.forms)) {
-        if (w.forms[g]?.[f]) pool.push({ w, g, f });
+  for (const [t, def] of Object.entries(TYPES)) {
+    const words = db.words.filter(w => w.type === t && !w.inactive).sort(byLemma);
+    for (const w of words) {
+      for (const [g, gd] of Object.entries(def.groups)) {
+        if (!db.settings.groups[`${t}.${g}`]) continue;
+        for (const f of Object.keys(gd.forms)) {
+          if (w.forms[g]?.[f]) pool.push({ w, g, f });
+        }
       }
     }
   }
   return pool;
+}
+
+const itemKey = p => `${p.w.id}.${p.g}.${p.f}`;
+
+function resetRound() {
+  Object.assign(session.seq, { i: 0, right: 0, total: 0 });
+}
+
+// When the selection changes mid-round, continue from the next item that is still in the pool.
+function syncRound(pool) {
+  const seq = session.seq;
+  const keys = pool.map(itemKey);
+  if (seq.keys && keys.join('|') === seq.keys.join('|')) return;
+  const k = (seq.keys || []).slice(seq.i).find(x => keys.includes(x));
+  if (k) seq.i = keys.indexOf(k);
+  else resetRound();
+  seq.keys = keys;
 }
 
 // Weighted random pick: forms you get wrong come up more often.
@@ -245,22 +280,41 @@ function pick(pool, prev) {
   return cands[cands.length - 1];
 }
 
-function formTable(w, g, hiForm) {
+// hideAfter: don't reveal forms that are still to come in "in order" mode.
+function formTable(w, g, hiForm, hideAfter) {
   const gd = TYPES[w.type].groups[g];
+  const keys = Object.keys(gd.forms);
+  const hiIdx = keys.indexOf(hiForm);
   return h('table', { class: 'forms' },
     h('caption', null, groupLabel(w, g)),
-    Object.entries(gd.forms).map(([k, label]) =>
+    Object.entries(gd.forms).map(([k, label], i) =>
       h('tr', { class: k === hiForm ? 'hi' : '' },
         h('th', null, label),
-        h('td', { lang: 'ru' }, w.forms[g]?.[k] || '—'))));
+        h('td', { lang: 'ru' }, hideAfter && i > hiIdx ? '…' : w.forms[g]?.[k] || '—'))));
 }
 
 function renderPractice() {
   setTitle('Practice');
   let current = null;
 
+  const activeCount = db.words.filter(w => !w.inactive).length;
   const settings = h('details', { class: 'card settings' },
     h('summary', null, 'What to practise'),
+    h('fieldset', null,
+      h('legend', null, 'Mode'),
+      [['random', 'Random (weak forms more often)'], ['seq', 'In order (all forms of each word)']].map(([m, label]) =>
+        h('label', { class: 'check' },
+          h('input', {
+            type: 'radio', name: 'mode', value: m,
+            checked: db.settings.mode === m,
+            onchange: () => { db.settings.mode = m; save(); next(); },
+          }),
+          label))),
+    h('fieldset', null,
+      h('legend', null, 'Words'),
+      h('div', { class: 'row' },
+        h('span', { class: 'grow' }, `${activeCount} of ${db.words.length} active`),
+        h('button', { type: 'button', onclick: () => show('words') }, 'Choose words'))),
     Object.entries(TYPES).map(([t, def]) =>
       h('fieldset', null,
         h('legend', null, def.plural),
@@ -275,7 +329,10 @@ function renderPractice() {
             gd.title);
         }))));
 
-  const score = h('div', { class: 'score' });
+  const progress = h('span');
+  const sessionScore = h('span');
+  const restartBtn = h('button', { type: 'button', class: 'small', onclick: () => { resetRound(); next(); } }, 'Restart round');
+  const score = h('div', { class: 'score' }, progress, restartBtn, sessionScore);
   const info = h('div', { class: 'info' });
   const lemma = h('div', { class: 'lemma', lang: 'ru' });
   const translation = h('div', { class: 'translation' });
@@ -299,18 +356,29 @@ function renderPractice() {
   const card = h('div', { class: 'card' }, info, lemma, translation, prompt, form, feedback);
   const empty = h('div', { class: 'card' });
 
+  let pool = [];
   const updateScore = () => {
-    score.textContent = session.total ? `Session: ${session.right} / ${session.total}` : '';
+    sessionScore.textContent = session.total ? `Session: ${session.right} / ${session.total}` : '';
+    const seqMode = db.settings.mode === 'seq' && pool.length > 0;
+    restartBtn.hidden = !seqMode;
+    progress.textContent = '';
+    if (!seqMode) return;
+    const { i, right, total } = session.seq;
+    const ids = [...new Set(pool.map(p => p.w.id))];
+    const wordNo = i < pool.length ? ids.indexOf(pool[i].w.id) + 1 : ids.length;
+    progress.textContent = `Word ${wordNo}/${ids.length} · ${Math.min(i + 1, pool.length)}/${pool.length}` +
+      (total ? ` · Round: ${right} / ${total}` : '');
   };
 
   function next() {
-    const pool = buildPool();
+    pool = buildPool();
+    updateScore();
     if (!pool.length) {
       current = null;
       card.hidden = true;
       empty.hidden = false;
       empty.replaceChildren(db.words.length
-        ? h('p', null, 'Nothing to practise with the current selection. Choose more categories above, or add forms to your words.')
+        ? h('p', null, 'Nothing to practise with the current selection. Choose more categories or activate more words above, or add forms to your words.')
         : h('div', null,
             h('p', null, 'No words yet. Add some yourself or load the sample list.'),
             h('div', { class: 'row' },
@@ -318,7 +386,25 @@ function renderPractice() {
               h('button', { class: 'primary', onclick: () => show('data') }, 'Import'))));
       return;
     }
-    current = { ...pick(pool, current), answered: false };
+    if (db.settings.mode === 'seq') {
+      syncRound(pool);
+      updateScore();
+      const seq = session.seq;
+      if (seq.i >= pool.length) {
+        current = null;
+        card.hidden = true;
+        empty.hidden = false;
+        empty.replaceChildren(
+          h('h2', null, 'Round complete'),
+          h('p', null, `${seq.right} of ${seq.total} correct.`),
+          h('div', { class: 'row end' },
+            h('button', { class: 'primary', onclick: () => { resetRound(); next(); } }, 'Start again')));
+        return;
+      }
+      current = { ...pool[seq.i], answered: false, seq: true };
+    } else {
+      current = { ...pick(pool, current), answered: false };
+    }
     const { w, g, f } = current;
     const def = TYPES[w.type];
 
@@ -350,6 +436,11 @@ function renderPractice() {
     save();
     session.total++;
     if (ok) session.right++;
+    if (current.seq) {
+      session.seq.total++;
+      if (ok) session.seq.right++;
+      session.seq.i++;
+    }
     updateScore();
 
     current.answered = true;
@@ -358,7 +449,7 @@ function renderPractice() {
     feedback.replaceChildren(
       h('div', { class: `verdict ${ok ? 'ok' : 'err'}` }, ok ? '✓ Correct' : giveUp ? 'Answer:' : '✗ Not quite'),
       ok ? null : h('div', { class: 'correct', lang: 'ru' }, answer),
-      formTable(w, g, f));
+      formTable(w, g, f, current.seq));
   }
 
   $main.append(settings, score, card, empty);
@@ -379,21 +470,33 @@ function renderWords() {
     for (const [t, def] of Object.entries(TYPES)) {
       const words = db.words
         .filter(w => w.type === t && (!q || normalize(w.lemma).includes(q) || normalize(w.translation).includes(q)))
-        .sort((a, b) => stripStress(a.lemma).localeCompare(stripStress(b.lemma), 'ru'));
-      list.append(h('h2', null, `${def.plural} (${words.length})`));
+        .sort(byLemma);
+      const active = words.filter(w => !w.inactive).length;
+      list.append(h('div', { class: 'row list-head' },
+        h('h2', null, `${def.plural} (${active}/${words.length} active)`),
+        words.length ? h('button', { class: 'small', onclick: () => { setActive(words, true); fill(); } }, 'All') : null,
+        words.length ? h('button', { class: 'small', onclick: () => { setActive(words, false); fill(); } }, 'None') : null));
       if (!words.length) {
         list.append(h('p', { class: 'muted' }, 'None'));
         continue;
       }
       list.append(h('ul', { class: 'list' }, words.map(w =>
-        h('li', { onclick: () => show('edit', w.id) },
+        h('li', { class: w.inactive ? 'inactive' : '', onclick: () => show('edit', w.id) },
+          h('input', {
+            type: 'checkbox', checked: !w.inactive, 'aria-label': `Practise ${w.lemma}`,
+            onclick: e => e.stopPropagation(),
+            onchange: e => { setActive([w], e.target.checked); fill(); },
+          }),
           h('span', { class: 'lemma-sm', lang: 'ru' }, w.lemma),
           h('span', { class: 'tr' }, w.translation),
           h('span', { class: 'acc' }, accuracy(w))))));
     }
   }
 
-  $main.append(h('div', { class: 'row' }, search, h('button', { class: 'primary', onclick: () => show('edit') }, '+ Add')), list);
+  $main.append(
+    h('div', { class: 'row' }, search, h('button', { class: 'primary', onclick: () => show('edit') }, '+ Add')),
+    h('p', { class: 'muted' }, 'Ticked words are practised. All / None apply to the words shown (respects search).'),
+    list);
   fill();
 }
 
