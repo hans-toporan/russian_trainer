@@ -1,131 +1,131 @@
 {
   "verbs": [
     {
-      "infinitive": "читать", "translation": "to read", "aspect": "impf",
-      "present": { "ya": "читаю", "ty": "читаешь", "on": "читает", "my": "читаем", "vy": "читаете", "oni": "читают" },
-      "past": { "m": "читал", "f": "читала", "n": "читало", "pl": "читали" },
-      "imperative": { "ty": "читай", "vy": "читайте" }
+      "infinitive": "чита'ть", "translation": "to read", "aspect": "impf",
+      "present": { "ya": "чита'ю", "ty": "чита'ешь", "on": "чита'ет", "my": "чита'ем", "vy": "чита'ете", "oni": "чита'ют" },
+      "past": { "m": "чита'л", "f": "чита'ла", "n": "чита'ло", "pl": "чита'ли" },
+      "imperative": { "ty": "чита'й", "vy": "чита'йте" }
     },
     {
-      "infinitive": "говорить", "translation": "to speak, to say", "aspect": "impf",
-      "present": { "ya": "говорю", "ty": "говоришь", "on": "говорит", "my": "говорим", "vy": "говорите", "oni": "говорят" },
-      "past": { "m": "говорил", "f": "говорила", "n": "говорило", "pl": "говорили" },
-      "imperative": { "ty": "говори", "vy": "говорите" }
+      "infinitive": "говори'ть", "translation": "to speak, to say", "aspect": "impf",
+      "present": { "ya": "говорю'", "ty": "говори'шь", "on": "говори'т", "my": "говори'м", "vy": "говори'те", "oni": "говоря'т" },
+      "past": { "m": "говори'л", "f": "говори'ла", "n": "говори'ло", "pl": "говори'ли" },
+      "imperative": { "ty": "говори'", "vy": "говори'те" }
     },
     {
-      "infinitive": "писать", "translation": "to write", "aspect": "impf",
-      "present": { "ya": "пишу", "ty": "пишешь", "on": "пишет", "my": "пишем", "vy": "пишете", "oni": "пишут" },
-      "past": { "m": "писал", "f": "писала", "n": "писало", "pl": "писали" },
-      "imperative": { "ty": "пиши", "vy": "пишите" }
+      "infinitive": "писа'ть", "translation": "to write", "aspect": "impf",
+      "present": { "ya": "пишу'", "ty": "пи'шешь", "on": "пи'шет", "my": "пи'шем", "vy": "пи'шете", "oni": "пи'шут" },
+      "past": { "m": "писа'л", "f": "писа'ла", "n": "писа'ло", "pl": "писа'ли" },
+      "imperative": { "ty": "пиши'", "vy": "пиши'те" }
     },
     {
-      "infinitive": "идти", "translation": "to walk, to go on foot (unidirectional)", "aspect": "impf",
-      "present": { "ya": "иду", "ty": "идёшь", "on": "идёт", "my": "идём", "vy": "идёте", "oni": "идут" },
+      "infinitive": "идти'", "translation": "to walk, to go on foot (unidirectional)", "aspect": "impf",
+      "present": { "ya": "иду'", "ty": "идёшь", "on": "идёт", "my": "идём", "vy": "идёте", "oni": "иду'т" },
       "past": { "m": "шёл", "f": "шла", "n": "шло", "pl": "шли" },
-      "imperative": { "ty": "иди", "vy": "идите" }
+      "imperative": { "ty": "иди'", "vy": "иди'те" }
     },
     {
-      "infinitive": "ходить", "translation": "to walk, to go on foot (multidirectional)", "aspect": "impf",
-      "present": { "ya": "хожу", "ty": "ходишь", "on": "ходит", "my": "ходим", "vy": "ходите", "oni": "ходят" },
-      "past": { "m": "ходил", "f": "ходила", "n": "ходило", "pl": "ходили" },
-      "imperative": { "ty": "ходи", "vy": "ходите" }
+      "infinitive": "ходи'ть", "translation": "to walk, to go on foot (multidirectional)", "aspect": "impf",
+      "present": { "ya": "хожу'", "ty": "хо'дишь", "on": "хо'дит", "my": "хо'дим", "vy": "хо'дите", "oni": "хо'дят" },
+      "past": { "m": "ходи'л", "f": "ходи'ла", "n": "ходи'ло", "pl": "ходи'ли" },
+      "imperative": { "ty": "ходи'", "vy": "ходи'те" }
     },
     {
-      "infinitive": "бежать", "translation": "to run (unidirectional)", "aspect": "impf",
-      "present": { "ya": "бегу", "ty": "бежишь", "on": "бежит", "my": "бежим", "vy": "бежите", "oni": "бегут" },
-      "past": { "m": "бежал", "f": "бежала", "n": "бежало", "pl": "бежали" },
-      "imperative": { "ty": "беги", "vy": "бегите" }
+      "infinitive": "бежа'ть", "translation": "to run (unidirectional)", "aspect": "impf",
+      "present": { "ya": "бегу'", "ty": "бежи'шь", "on": "бежи'т", "my": "бежи'м", "vy": "бежи'те", "oni": "бегу'т" },
+      "past": { "m": "бежа'л", "f": "бежа'ла", "n": "бежа'ло", "pl": "бежа'ли" },
+      "imperative": { "ty": "беги'", "vy": "беги'те" }
     },
     {
-      "infinitive": "бегать", "translation": "to run (multidirectional)", "aspect": "impf",
-      "present": { "ya": "бегаю", "ty": "бегаешь", "on": "бегает", "my": "бегаем", "vy": "бегаете", "oni": "бегают" },
-      "past": { "m": "бегал", "f": "бегала", "n": "бегало", "pl": "бегали" },
-      "imperative": { "ty": "бегай", "vy": "бегайте" }
+      "infinitive": "бе'гать", "translation": "to run (multidirectional)", "aspect": "impf",
+      "present": { "ya": "бе'гаю", "ty": "бе'гаешь", "on": "бе'гает", "my": "бе'гаем", "vy": "бе'гаете", "oni": "бе'гают" },
+      "past": { "m": "бе'гал", "f": "бе'гала", "n": "бе'гало", "pl": "бе'гали" },
+      "imperative": { "ty": "бе'гай", "vy": "бе'гайте" }
     },
     {
-      "infinitive": "ехать", "translation": "to go by vehicle (unidirectional)", "aspect": "impf",
-      "present": { "ya": "еду", "ty": "едешь", "on": "едет", "my": "едем", "vy": "едете", "oni": "едут" },
-      "past": { "m": "ехал", "f": "ехала", "n": "ехало", "pl": "ехали" }
+      "infinitive": "е'хать", "translation": "to go by vehicle (unidirectional)", "aspect": "impf",
+      "present": { "ya": "е'ду", "ty": "е'дешь", "on": "е'дет", "my": "е'дем", "vy": "е'дете", "oni": "е'дут" },
+      "past": { "m": "е'хал", "f": "е'хала", "n": "е'хало", "pl": "е'хали" }
     },
     {
-      "infinitive": "ездить", "translation": "to go by vehicle (multidirectional)", "aspect": "impf",
-      "present": { "ya": "езжу", "ty": "ездишь", "on": "ездит", "my": "ездим", "vy": "ездите", "oni": "ездят" },
-      "past": { "m": "ездил", "f": "ездила", "n": "ездило", "pl": "ездили" },
-      "imperative": { "ty": "езди", "vy": "ездите" }
+      "infinitive": "е'здить", "translation": "to go by vehicle (multidirectional)", "aspect": "impf",
+      "present": { "ya": "е'зжу", "ty": "е'здишь", "on": "е'здит", "my": "е'здим", "vy": "е'здите", "oni": "е'здят" },
+      "past": { "m": "е'здил", "f": "е'здила", "n": "е'здило", "pl": "е'здили" },
+      "imperative": { "ty": "е'зди", "vy": "е'здите" }
     },
     {
       "infinitive": "плыть", "translation": "to swim (unidirectional)", "aspect": "impf",
-      "present": { "ya": "плыву", "ty": "плывёшь", "on": "плывёт", "my": "плывём", "vy": "плывёте", "oni": "плывут" },
-      "past": { "m": "плыл", "f": "плыла", "n": "плыло", "pl": "плыли" },
-      "imperative": { "ty": "плыви", "vy": "плывите" }
+      "present": { "ya": "плыву'", "ty": "плывёшь", "on": "плывёт", "my": "плывём", "vy": "плывёте", "oni": "плыву'т" },
+      "past": { "m": "плыл", "f": "плыла'", "n": "плы'ло", "pl": "плы'ли" },
+      "imperative": { "ty": "плыви'", "vy": "плыви'те" }
     },
     {
-      "infinitive": "плавать", "translation": "to swim (multidirectional)", "aspect": "impf",
-      "present": { "ya": "плаваю", "ty": "плаваешь", "on": "плавает", "my": "плаваем", "vy": "плаваете", "oni": "плавают" },
-      "past": { "m": "плавал", "f": "плавала", "n": "плавало", "pl": "плавали" },
-      "imperative": { "ty": "плавай", "vy": "плавайте" }
+      "infinitive": "пла'вать", "translation": "to swim (multidirectional)", "aspect": "impf",
+      "present": { "ya": "пла'ваю", "ty": "пла'ваешь", "on": "пла'вает", "my": "пла'ваем", "vy": "пла'ваете", "oni": "пла'вают" },
+      "past": { "m": "пла'вал", "f": "пла'вала", "n": "пла'вало", "pl": "пла'вали" },
+      "imperative": { "ty": "пла'вай", "vy": "пла'вайте" }
     },
     {
-      "infinitive": "вести", "translation": "to lead (unidirectional)", "aspect": "impf",
-      "present": { "ya": "веду", "ty": "ведёшь", "on": "ведёт", "my": "ведём", "vy": "ведёте", "oni": "ведут" },
-      "past": { "m": "вёл", "f": "вела", "n": "вело", "pl": "вели" },
-      "imperative": { "ty": "веди", "vy": "ведите" }
+      "infinitive": "вести'", "translation": "to lead (unidirectional)", "aspect": "impf",
+      "present": { "ya": "веду'", "ty": "ведёшь", "on": "ведёт", "my": "ведём", "vy": "ведёте", "oni": "веду'т" },
+      "past": { "m": "вёл", "f": "вела'", "n": "вело'", "pl": "вели'" },
+      "imperative": { "ty": "веди'", "vy": "веди'те" }
     },
     {
-      "infinitive": "водить", "translation": "to lead (multidirectional)", "aspect": "impf",
-      "present": { "ya": "вожу", "ty": "водишь", "on": "водит", "my": "водим", "vy": "водите", "oni": "водят" },
-      "past": { "m": "водил", "f": "водила", "n": "водило", "pl": "водили" },
-      "imperative": { "ty": "води", "vy": "водите" }
+      "infinitive": "води'ть", "translation": "to lead (multidirectional)", "aspect": "impf",
+      "present": { "ya": "вожу'", "ty": "во'дишь", "on": "во'дит", "my": "во'дим", "vy": "во'дите", "oni": "во'дят" },
+      "past": { "m": "води'л", "f": "води'ла", "n": "води'ло", "pl": "води'ли" },
+      "imperative": { "ty": "води'", "vy": "води'те" }
     },
     {
-      "infinitive": "везти", "translation": "to transport (unidirectional)", "aspect": "impf",
-      "present": { "ya": "везу", "ty": "везёшь", "on": "везёт", "my": "везём", "vy": "везёте", "oni": "везут" },
-      "past": { "m": "вёз", "f": "везла", "n": "везло", "pl": "везли" },
-      "imperative": { "ty": "вези", "vy": "везите" }
+      "infinitive": "везти'", "translation": "to transport (unidirectional)", "aspect": "impf",
+      "present": { "ya": "везу'", "ty": "везёшь", "on": "везёт", "my": "везём", "vy": "везёте", "oni": "везу'т" },
+      "past": { "m": "вёз", "f": "везла'", "n": "везло'", "pl": "везли'" },
+      "imperative": { "ty": "вези'", "vy": "вези'те" }
     },
     {
-      "infinitive": "возить", "translation": "to transport (multidirectional)", "aspect": "impf",
-      "present": { "ya": "вожу", "ty": "возишь", "on": "возит", "my": "возим", "vy": "возите", "oni": "возят" },
-      "past": { "m": "возил", "f": "возила", "n": "возило", "pl": "возили" },
-      "imperative": { "ty": "вози", "vy": "возите" }
+      "infinitive": "вози'ть", "translation": "to transport (multidirectional)", "aspect": "impf",
+      "present": { "ya": "вожу'", "ty": "во'зишь", "on": "во'зит", "my": "во'зим", "vy": "во'зите", "oni": "во'зят" },
+      "past": { "m": "вози'л", "f": "вози'ла", "n": "вози'ло", "pl": "вози'ли" },
+      "imperative": { "ty": "вози'", "vy": "вози'те" }
     },
     {
-      "infinitive": "хотеть", "translation": "to want", "aspect": "impf",
-      "present": { "ya": "хочу", "ty": "хочешь", "on": "хочет", "my": "хотим", "vy": "хотите", "oni": "хотят" },
-      "past": { "m": "хотел", "f": "хотела", "n": "хотело", "pl": "хотели" }
+      "infinitive": "хоте'ть", "translation": "to want", "aspect": "impf",
+      "present": { "ya": "хочу'", "ty": "хо'чешь", "on": "хо'чет", "my": "хоти'м", "vy": "хоти'те", "oni": "хотя'т" },
+      "past": { "m": "хоте'л", "f": "хоте'ла", "n": "хоте'ло", "pl": "хоте'ли" }
     },
     {
-      "infinitive": "сказать", "translation": "to say (pf)", "aspect": "pf",
-      "present": { "ya": "скажу", "ty": "скажешь", "on": "скажет", "my": "скажем", "vy": "скажете", "oni": "скажут" },
-      "past": { "m": "сказал", "f": "сказала", "n": "сказало", "pl": "сказали" },
-      "imperative": { "ty": "скажи", "vy": "скажите" }
+      "infinitive": "сказа'ть", "translation": "to say (pf)", "aspect": "pf",
+      "present": { "ya": "скажу'", "ty": "ска'жешь", "on": "ска'жет", "my": "ска'жем", "vy": "ска'жете", "oni": "ска'жут" },
+      "past": { "m": "сказа'л", "f": "сказа'ла", "n": "сказа'ло", "pl": "сказа'ли" },
+      "imperative": { "ty": "скажи'", "vy": "скажи'те" }
     }
   ],
   "nouns": [
     {
-      "word": "книга", "translation": "book", "gender": "f",
-      "singular": { "nom": "книга", "gen": "книги", "dat": "книге", "acc": "книгу", "ins": "книгой", "prep": "книге" },
-      "plural": { "nom": "книги", "gen": "книг", "dat": "книгам", "acc": "книги", "ins": "книгами", "prep": "книгах" }
+      "word": "кни'га", "translation": "book", "gender": "f",
+      "singular": { "nom": "кни'га", "gen": "кни'ги", "dat": "кни'ге", "acc": "кни'гу", "ins": "кни'гой", "prep": "кни'ге" },
+      "plural": { "nom": "кни'ги", "gen": "книг", "dat": "кни'гам", "acc": "кни'ги", "ins": "кни'гами", "prep": "кни'гах" }
     },
     {
       "word": "стол", "translation": "table", "gender": "m",
-      "singular": { "nom": "стол", "gen": "стола", "dat": "столу", "acc": "стол", "ins": "столом", "prep": "столе" },
-      "plural": { "nom": "столы", "gen": "столов", "dat": "столам", "acc": "столы", "ins": "столами", "prep": "столах" }
+      "singular": { "nom": "стол", "gen": "стола'", "dat": "столу'", "acc": "стол", "ins": "столо'м", "prep": "столе'" },
+      "plural": { "nom": "столы'", "gen": "столо'в", "dat": "стола'м", "acc": "столы'", "ins": "стола'ми", "prep": "стола'х" }
     },
     {
-      "word": "окно", "translation": "window", "gender": "n",
-      "singular": { "nom": "окно", "gen": "окна", "dat": "окну", "acc": "окно", "ins": "окном", "prep": "окне" },
-      "plural": { "nom": "окна", "gen": "окон", "dat": "окнам", "acc": "окна", "ins": "окнами", "prep": "окнах" }
+      "word": "окно'", "translation": "window", "gender": "n",
+      "singular": { "nom": "окно'", "gen": "окна'", "dat": "окну'", "acc": "окно'", "ins": "окно'м", "prep": "окне'" },
+      "plural": { "nom": "о'кна", "gen": "о'кон", "dat": "о'кнам", "acc": "о'кна", "ins": "о'кнами", "prep": "о'кнах" }
     },
     {
       "word": "друг", "translation": "friend", "gender": "m",
-      "singular": { "nom": "друг", "gen": "друга", "dat": "другу", "acc": "друга", "ins": "другом", "prep": "друге" },
-      "plural": { "nom": "друзья", "gen": "друзей", "dat": "друзьям", "acc": "друзей", "ins": "друзьями", "prep": "друзьях" }
+      "singular": { "nom": "друг", "gen": "дру'га", "dat": "дру'гу", "acc": "дру'га", "ins": "дру'гом", "prep": "дру'ге" },
+      "plural": { "nom": "друзья'", "gen": "друзе'й", "dat": "друзья'м", "acc": "друзе'й", "ins": "друзья'ми", "prep": "друзья'х" }
     },
     {
-      "word": "время", "translation": "time", "gender": "n",
-      "singular": { "nom": "время", "gen": "времени", "dat": "времени", "acc": "время", "ins": "временем", "prep": "времени" },
-      "plural": { "nom": "времена", "gen": "времён", "dat": "временам", "acc": "времена", "ins": "временами", "prep": "временах" }
+      "word": "вре'мя", "translation": "time", "gender": "n",
+      "singular": { "nom": "вре'мя", "gen": "вре'мени", "dat": "вре'мени", "acc": "вре'мя", "ins": "вре'менем", "prep": "вре'мени" },
+      "plural": { "nom": "времена'", "gen": "времён", "dat": "времена'м", "acc": "времена'", "ins": "времена'ми", "prep": "времена'х" }
     }
   ]
 }

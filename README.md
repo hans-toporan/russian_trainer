@@ -24,7 +24,7 @@ The **Practice** tab asks you for one form of one word at a time.
 - **Show answer**: reveals the answer if you don't know it. This counts as a wrong answer.
 - **Lenient checking**. When comparing your answer the app ignores:
   - upper/lower case and extra spaces
-  - stress marks (e.g. `пи́шет` = `пишет`)
+  - stress marks (e.g. `пи́шет` = `пишет`), so stress is shown on words and answers but **never required** when typing
   - the difference between **ё** and **е** (e.g. `идёт` = `идет`)
 - **Alternative answers**: if a form is stored as `годом / годами` (separated by `/`, `,` or `;`), any of the alternatives is accepted.
 - **Smart repetition** (*Random* mode): questions are picked at random, weighted by your history:
@@ -65,6 +65,7 @@ The **Words** tab lists all words, grouped into *Verbs* and *Nouns* and sorted a
   - aspect (imperfective / perfective) or gender (masculine / feminine / neuter)
   - one input field for every form, grouped as in the practice tables
   - all forms are optional, so you can fill in only what you want to practise
+  - mark stress with an apostrophe after the vowel (`чита'ть` → `чита́ть`)
 - **Tap a word** to edit it or **delete** it.
 
 For **perfective verbs** the "Present" group is labelled **Future**, because perfective verbs have no present tense (скажу = *I will say*).
@@ -75,7 +76,7 @@ For **perfective verbs** the "Present" group is labelled **Future**, because per
 - **Import pasted JSON**: paste JSON text into the box and press *Import pasted JSON*.
 - **Merging**: a word whose dictionary form already exists (same type) is **updated**, and new words are **added**. Your practice statistics for existing words are kept. The app tells you how many words were added, updated and skipped.
 - **Export JSON**: saves all words **including practice statistics** in the same format. On the iPhone this opens the share sheet (save to Files, AirDrop, mail, …). Use it as a **backup**.
-- **Load sample verbs & nouns**: imports 6 verbs (читать, говорить, писать, идти, хотеть, сказать) and 5 nouns (книга, стол, окно, друг, время).
+- **Load sample verbs & nouns**: imports 17 verbs (incl. the verbs of motion идти/ходить, ехать/ездить, …) and 5 nouns (книга, стол, окно, друг, время), all with stress marks. Loading them again updates existing sample words with the stress marks and keeps your statistics.
 - **Reset statistics**: clears all right/wrong counters but keeps the words.
 - **Delete all words**: removes everything (asks for confirmation first).
 
@@ -130,6 +131,7 @@ Notes:
 - Every form is optional. Missing forms are simply not asked.
 - A form can be a string (`"годом / годами"`) or an array (`["годом", "годами"]`) for alternatives.
 - Stress marks (U+0301, e.g. `чита́ть`) are allowed, are displayed, and are ignored when checking.
+- Stress can also be written as an apostrophe after the stressed vowel (`чита'ть`). It is converted to a stress mark on import and when saving a word. The sample words use this notation.
 - You can also import a plain array where each item has `"type": "verb"` or `"type": "noun"`.
 - Exported files also contain a `stats` object per word. It is optional on import.
 - The active/inactive setting is stored on the device only and is not exported.

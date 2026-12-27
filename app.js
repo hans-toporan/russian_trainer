@@ -56,7 +56,9 @@ function h(tag, props, ...kids) {
 }
 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const stripStress = s => String(s).normalize('NFC').toLowerCase().replace(/[\u0300\u0301]/g, '').replace(/\s+/g, ' ').trim();
+const stripStress = s => String(s).normalize('NFC').toLowerCase().replace(/[\u0300\u0301'’]/g, '').replace(/\s+/g, ' ').trim();
+// "чита'ть" -> "чита́ть": an apostrophe after a vowel marks stress, as U+0301 is hard to type.
+const markStress = s => String(s).replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])['’]/g, '$1\u0301');
 const normalize = s => stripStress(s).replace(/ё/g, 'е');
 const byLemma = (a, b) => stripStress(a.lemma).localeCompare(stripStress(b.lemma), 'ru');
 
@@ -119,7 +121,7 @@ const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
 function fromJson(type, o) {
   const def = TYPES[type];
   if (!def || !o || typeof o !== 'object') return null;
-  const lemma = String(o[def.lemmaKey] ?? o.lemma ?? '').trim();
+  const lemma = markStress(String(o[def.lemmaKey] ?? o.lemma ?? '').trim());
   if (!lemma) return null;
 
   const forms = {};
@@ -128,7 +130,7 @@ function fromJson(type, o) {
     if (!src || typeof src !== 'object') continue;
     for (const f of Object.keys(gd.forms)) {
       const v = Array.isArray(src[f]) ? src[f].join(' / ') : src[f];
-      if (v != null && String(v).trim()) (forms[g] ||= {})[f] = String(v).trim();
+      if (v != null && String(v).trim()) (forms[g] ||= {})[f] = markStress(String(v).trim());
     }
   }
 
@@ -533,7 +535,7 @@ function renderEdit(id) {
         h('fieldset', { class: 'group' },
           h('legend', null, gd.title),
           Object.entries(gd.forms).map(([f, label]) => field(label, ruInput(`${g}.${f}`, w.forms[g]?.[f]))))),
-      h('p', { class: 'muted' }, 'Tip: separate alternative answers with "/". Stress marks (á) are ignored when checking.'),
+      h('p', { class: 'muted' }, 'Tip: separate alternative answers with "/". Mark stress with an apostrophe after the vowel (чита\'ть → чита́ть). Stress marks are shown but never required when answering.'),
       h('div', { class: 'row end' },
         existing ? h('button', { type: 'button', class: 'danger', onclick: remove }, 'Delete') : null,
         h('button', { type: 'button', onclick: () => show('words') }, 'Cancel'),
@@ -544,13 +546,13 @@ function renderEdit(id) {
 
   function submit(form) {
     const fd = new FormData(form);
-    const lemma = String(fd.get('lemma') || '').trim();
+    const lemma = markStress(String(fd.get('lemma') || '').trim());
     if (!lemma) { alert('Please enter the dictionary form.'); return; }
 
     const forms = {};
     for (const [g, gd] of Object.entries(TYPES[type].groups)) {
       for (const f of Object.keys(gd.forms)) {
-        const v = String(fd.get(`${g}.${f}`) || '').trim();
+        const v = markStress(String(fd.get(`${g}.${f}`) || '').trim());
         if (v) (forms[g] ||= {})[f] = v;
       }
     }
@@ -666,7 +668,7 @@ function renderData() {
         }, 'Delete all words'))),
     h('div', { class: 'card' },
       h('h2', null, 'JSON format'),
-      h('p', { class: 'muted' }, 'aspect: impf | pf · gender: m | f | n · every form is optional. A form can be a string ("годом / годами") or an array.'),
+      h('p', { class: 'muted' }, 'aspect: impf | pf · gender: m | f | n · every form is optional. A form can be a string ("годом / годами") or an array. Mark stress with U+0301 or an apostrophe after the vowel ("чита\'ть").'),
       h('pre', null, FORMAT_EXAMPLE)));
 }
 
