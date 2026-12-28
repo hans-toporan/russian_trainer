@@ -92,7 +92,7 @@ input[type=text], input[type=search], select, textarea {
   border-radius: 10px;
   background: var(--bg);
 }
-textarea { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+textarea { font-family: ui-monospace, Menlo, monospace; font-size: 16px; }
 
 .row { display: flex; gap: 8px; align-items: center; }
 .row > input { flex: 1; }

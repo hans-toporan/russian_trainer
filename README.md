@@ -75,6 +75,7 @@ For **perfective verbs** the "Present" group is labelled **Future**, because per
 
 - **Import from a file**: choose a `.json` file (e.g. from iCloud Drive / the Files app).
 - **Import pasted JSON**: paste JSON text into the box and press *Import pasted JSON*. Text around the JSON (e.g. an AI's explanation or ```` ```json ```` fences) is ignored.
+- **Paste & import**: reads the clipboard and imports it in one step (on the iPhone, tap the *Paste* bubble that appears to allow it).
 - **Ask an AI**: choose *Verbs* or *Nouns*, type one or more words (separated by commas) and press *Copy prompt* (or *Share prompt* on the iPhone). The prompt contains an example word in the app's format plus instructions (stress with apostrophes, alternatives with `/`, reply with JSON only). Paste it into e.g. Google AI mode or ChatGPT, then paste the answer into the Import box. Check the forms before relying on them, since AI output can contain mistakes.
 - **Merging**: a word whose dictionary form already exists (same type) is **updated**, and new words are **added**. Your practice statistics for existing words are kept. The app tells you how many words were added, updated and skipped.
 - **Export JSON**: saves all words **including practice statistics** in the same format. On the iPhone this opens the share sheet (save to Files, AirDrop, mail, …). Use it as a **backup**.

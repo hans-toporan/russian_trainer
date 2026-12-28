@@ -687,6 +687,15 @@ function renderData() {
     },
   });
   const paste = h('textarea', { rows: 8, placeholder: 'Paste JSON here…', spellcheck: false, autocapitalize: 'off', autocorrect: 'off' });
+  const pasteAndImport = async () => {
+    try {
+      paste.value = await navigator.clipboard.readText();
+    } catch {
+      report('Could not read the clipboard. Long-press the box above and choose Paste instead.', false);
+      return;
+    }
+    doImport(paste.value);
+  };
 
   const aiType = h('select', null, Object.entries(TYPES).map(([t, d]) => h('option', { value: t }, d.plural)));
   const aiWords = h('input', {
@@ -722,7 +731,9 @@ function renderData() {
       h('p', { class: 'muted' }, 'Words with the same dictionary form are updated, others are added.'),
       file,
       paste,
-      h('div', { class: 'row end' }, h('button', { class: 'primary', onclick: () => doImport(paste.value) }, 'Import pasted JSON')),
+      h('div', { class: 'row end' },
+        navigator.clipboard?.readText ? h('button', { onclick: pasteAndImport }, 'Paste & import') : null,
+        h('button', { class: 'primary', onclick: () => doImport(paste.value) }, 'Import pasted JSON')),
       msg),
     h('div', { class: 'card stack' },
       h('h2', null, 'Ask an AI'),
