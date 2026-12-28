@@ -632,6 +632,38 @@ const FORMAT_EXAMPLE = `{
   ]
 }`;
 
+const AI_EXAMPLES = {
+  verb: { "infinitive": "писа'ть", "translation": "to write", "aspect": "impf", "present": { "ya": "пишу'", "ty": "пи'шешь", "on": "пи'шет", "my": "пи'шем", "vy": "пи'шете", "oni": "пи'шут" }, "past": { "m": "писа'л", "f": "писа'ла", "n": "писа'ло", "pl": "писа'ли" }, "imperative": { "ty": "пиши'", "vy": "пиши'те" } },
+  noun: { "word": "дверь", "translation": "door", "gender": "f", "singular": { "nom": "дверь", "gen": "две'ри", "dat": "две'ри", "acc": "дверь", "ins": "две'рью", "prep": "две'ри" }, "plural": { "nom": "две'ри", "gen": "двере'й", "dat": "дверя'м", "acc": "две'ри", "ins": "дверя'ми / дверьми'", "prep": "дверя'х" } },
+};
+
+function aiPrompt(type, words) {
+  const def = TYPES[type];
+  const list = words.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+  const meta = type === 'verb'
+    ? '- "aspect" is "impf" or "pf". For perfective verbs "present" holds the future forms.'
+    : '- "gender" is "m", "f" or "n". Use the same form in all cases for indeclinable nouns and leave out "plural" if there is none.';
+  return [
+    `Given this JSON snippet for a Russian ${def.label.toLowerCase()}, produce the corresponding snippets for: ${list.join(', ')}.`,
+    '',
+    '- Use exactly the same keys and structure.',
+    '- Mark the stressed vowel with an apostrophe right after it (две\'ри). Don\'t mark ё or one-syllable words.',
+    '- Separate alternative forms with " / ".',
+    meta,
+    '- Leave out forms that don\'t exist.',
+    `- Reply only with valid JSON of the form {"${def.jsonKey}": [ ... ]}.`,
+    '',
+    JSON.stringify(AI_EXAMPLES[type]),
+  ].join('\n');
+}
+
+// AI replies are often wrapped in ```json fences or surrounded by text.
+function extractJson(text) {
+  const start = text.search(/[\[{]/);
+  const end = Math.max(text.lastIndexOf('}'), text.lastIndexOf(']'));
+  return start >= 0 && end > start ? text.slice(start, end + 1) : text;
+}
+
 function renderData() {
   setTitle('Import / Export');
   const msg = h('p', { class: 'msg' });
@@ -639,7 +671,7 @@ function renderData() {
 
   function doImport(text) {
     try {
-      const r = importJson(JSON.parse(text));
+      const r = importJson(JSON.parse(extractJson(text)));
       report(`Imported: ${r.added} new, ${r.updated} updated${r.skipped ? `, ${r.skipped} skipped (missing word)` : ''}.`, true);
     } catch (err) {
       report(`Import failed: ${err.message}`, false);
@@ -656,6 +688,34 @@ function renderData() {
   });
   const paste = h('textarea', { rows: 8, placeholder: 'Paste JSON here…', spellcheck: false, autocapitalize: 'off', autocorrect: 'off' });
 
+  const aiType = h('select', null, Object.entries(TYPES).map(([t, d]) => h('option', { value: t }, d.plural)));
+  const aiWords = h('input', {
+    type: 'text', lang: 'ru', placeholder: 'e.g. лёд, соль, путь',
+    autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: false,
+  });
+  const aiMsg = h('p', { class: 'msg' });
+  const aiText = () => {
+    if (!aiWords.value.trim()) { aiMsg.textContent = 'Enter one or more words first.'; aiMsg.className = 'msg err'; return null; }
+    return aiPrompt(aiType.value, aiWords.value);
+  };
+  const aiDone = text => { aiMsg.textContent = text; aiMsg.className = 'msg ok'; };
+  const copyPrompt = async () => {
+    const text = aiText();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      aiDone('Prompt copied. Paste it into your AI, then paste its answer into the Import box above.');
+    } catch {
+      aiMsg.replaceChildren(h('textarea', { rows: 8, readOnly: true, value: text }));
+      aiMsg.className = 'msg';
+    }
+  };
+  const sharePrompt = async () => {
+    const text = aiText();
+    if (!text) return;
+    try { await navigator.share({ text }); } catch { /* cancelled */ }
+  };
+
   $main.append(
     h('div', { class: 'card stack' },
       h('h2', null, 'Import'),
@@ -664,6 +724,14 @@ function renderData() {
       paste,
       h('div', { class: 'row end' }, h('button', { class: 'primary', onclick: () => doImport(paste.value) }, 'Import pasted JSON')),
       msg),
+    h('div', { class: 'card stack' },
+      h('h2', null, 'Ask an AI'),
+      h('p', { class: 'muted' }, 'Creates a prompt with an example word, so an AI (e.g. Google AI mode, ChatGPT) can produce JSON you can paste above.'),
+      h('div', { class: 'row' }, aiType, aiWords),
+      h('div', { class: 'row end' },
+        navigator.share ? h('button', { onclick: sharePrompt }, 'Share prompt') : null,
+        h('button', { class: 'primary', onclick: copyPrompt }, 'Copy prompt')),
+      aiMsg),
     h('div', { class: 'card stack' },
       h('h2', null, 'Export / backup'),
       h('p', { class: 'muted' }, 'Exports all words incl. your practice statistics in the same JSON format.'),

@@ -96,6 +96,7 @@ textarea { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
 
 .row { display: flex; gap: 8px; align-items: center; }
 .row > input { flex: 1; }
+.row > select { width: auto; }
 .row.end { justify-content: flex-end; }
 .stack > * + * { margin-top: 10px; }
 

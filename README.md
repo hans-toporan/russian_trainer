@@ -74,7 +74,8 @@ For **perfective verbs** the "Present" group is labelled **Future**, because per
 ### 3. Import / Export
 
 - **Import from a file**: choose a `.json` file (e.g. from iCloud Drive / the Files app).
-- **Import pasted JSON**: paste JSON text into the box and press *Import pasted JSON*.
+- **Import pasted JSON**: paste JSON text into the box and press *Import pasted JSON*. Text around the JSON (e.g. an AI's explanation or ```` ```json ```` fences) is ignored.
+- **Ask an AI**: choose *Verbs* or *Nouns*, type one or more words (separated by commas) and press *Copy prompt* (or *Share prompt* on the iPhone). The prompt contains an example word in the app's format plus instructions (stress with apostrophes, alternatives with `/`, reply with JSON only). Paste it into e.g. Google AI mode or ChatGPT, then paste the answer into the Import box. Check the forms before relying on them, since AI output can contain mistakes.
 - **Merging**: a word whose dictionary form already exists (same type) is **updated**, and new words are **added**. Your practice statistics for existing words are kept. The app tells you how many words were added, updated and skipped.
 - **Export JSON**: saves all words **including practice statistics** in the same format. On the iPhone this opens the share sheet (save to Files, AirDrop, mail, …). Use it as a **backup**.
 - **Load sample verbs & nouns**: imports 17 verbs (incl. the verbs of motion идти/ходить, ехать/ездить, …) and 30 nouns, all with stress marks. The nouns cover the regular gender endings (газета, неделя, журнал, музей, место, море, здание, …) as well as the exceptions: masculine and feminine -ь nouns (словарь, день, учитель, путь / дверь, ночь, тетрадь, новость, мать), masculine nouns in -а (папа, мужчина, дедушка), neuter -мя nouns (время, имя) and indeclinable loanwords (кофе, метро). Loading them again updates existing sample words with the stress marks and keeps your statistics.
