@@ -1,34 +1,10 @@
 {
   "verbs": [
     {
-      "infinitive": "чита'ть", "translation": "to read", "aspect": "impf",
-      "present": { "ya": "чита'ю", "ty": "чита'ешь", "on": "чита'ет", "my": "чита'ем", "vy": "чита'ете", "oni": "чита'ют" },
-      "past": { "m": "чита'л", "f": "чита'ла", "n": "чита'ло", "pl": "чита'ли" },
-      "imperative": { "ty": "чита'й", "vy": "чита'йте" }
-    },
-    {
-      "infinitive": "говори'ть", "translation": "to speak, to say", "aspect": "impf",
-      "present": { "ya": "говорю'", "ty": "говори'шь", "on": "говори'т", "my": "говори'м", "vy": "говори'те", "oni": "говоря'т" },
-      "past": { "m": "говори'л", "f": "говори'ла", "n": "говори'ло", "pl": "говори'ли" },
-      "imperative": { "ty": "говори'", "vy": "говори'те" }
-    },
-    {
-      "infinitive": "писа'ть", "translation": "to write", "aspect": "impf",
-      "present": { "ya": "пишу'", "ty": "пи'шешь", "on": "пи'шет", "my": "пи'шем", "vy": "пи'шете", "oni": "пи'шут" },
-      "past": { "m": "писа'л", "f": "писа'ла", "n": "писа'ло", "pl": "писа'ли" },
-      "imperative": { "ty": "пиши'", "vy": "пиши'те" }
-    },
-    {
-      "infinitive": "идти'", "translation": "to walk, to go on foot (unidirectional)", "aspect": "impf",
-      "present": { "ya": "иду'", "ty": "идёшь", "on": "идёт", "my": "идём", "vy": "идёте", "oni": "иду'т" },
-      "past": { "m": "шёл", "f": "шла", "n": "шло", "pl": "шли" },
-      "imperative": { "ty": "иди'", "vy": "иди'те" }
-    },
-    {
-      "infinitive": "ходи'ть", "translation": "to walk, to go on foot (multidirectional)", "aspect": "impf",
-      "present": { "ya": "хожу'", "ty": "хо'дишь", "on": "хо'дит", "my": "хо'дим", "vy": "хо'дите", "oni": "хо'дят" },
-      "past": { "m": "ходи'л", "f": "ходи'ла", "n": "ходи'ло", "pl": "ходи'ли" },
-      "imperative": { "ty": "ходи'", "vy": "ходи'те" }
+      "infinitive": "бе'гать", "translation": "to run (multidirectional)", "aspect": "impf",
+      "present": { "ya": "бе'гаю", "ty": "бе'гаешь", "on": "бе'гает", "my": "бе'гаем", "vy": "бе'гаете", "oni": "бе'гают" },
+      "past": { "m": "бе'гал", "f": "бе'гала", "n": "бе'гало", "pl": "бе'гали" },
+      "imperative": { "ty": "бе'гай", "vy": "бе'гайте" }
     },
     {
       "infinitive": "бежа'ть", "translation": "to run (unidirectional)", "aspect": "impf",
@@ -37,33 +13,10 @@
       "imperative": { "ty": "беги'", "vy": "беги'те" }
     },
     {
-      "infinitive": "бе'гать", "translation": "to run (multidirectional)", "aspect": "impf",
-      "present": { "ya": "бе'гаю", "ty": "бе'гаешь", "on": "бе'гает", "my": "бе'гаем", "vy": "бе'гаете", "oni": "бе'гают" },
-      "past": { "m": "бе'гал", "f": "бе'гала", "n": "бе'гало", "pl": "бе'гали" },
-      "imperative": { "ty": "бе'гай", "vy": "бе'гайте" }
-    },
-    {
-      "infinitive": "е'хать", "translation": "to go by vehicle (unidirectional)", "aspect": "impf",
-      "present": { "ya": "е'ду", "ty": "е'дешь", "on": "е'дет", "my": "е'дем", "vy": "е'дете", "oni": "е'дут" },
-      "past": { "m": "е'хал", "f": "е'хала", "n": "е'хало", "pl": "е'хали" }
-    },
-    {
-      "infinitive": "е'здить", "translation": "to go by vehicle (multidirectional)", "aspect": "impf",
-      "present": { "ya": "е'зжу", "ty": "е'здишь", "on": "е'здит", "my": "е'здим", "vy": "е'здите", "oni": "е'здят" },
-      "past": { "m": "е'здил", "f": "е'здила", "n": "е'здило", "pl": "е'здили" },
-      "imperative": { "ty": "е'зди", "vy": "е'здите" }
-    },
-    {
-      "infinitive": "плыть", "translation": "to swim (unidirectional)", "aspect": "impf",
-      "present": { "ya": "плыву'", "ty": "плывёшь", "on": "плывёт", "my": "плывём", "vy": "плывёте", "oni": "плыву'т" },
-      "past": { "m": "плыл", "f": "плыла'", "n": "плы'ло", "pl": "плы'ли" },
-      "imperative": { "ty": "плыви'", "vy": "плыви'те" }
-    },
-    {
-      "infinitive": "пла'вать", "translation": "to swim (multidirectional)", "aspect": "impf",
-      "present": { "ya": "пла'ваю", "ty": "пла'ваешь", "on": "пла'вает", "my": "пла'ваем", "vy": "пла'ваете", "oni": "пла'вают" },
-      "past": { "m": "пла'вал", "f": "пла'вала", "n": "пла'вало", "pl": "пла'вали" },
-      "imperative": { "ty": "пла'вай", "vy": "пла'вайте" }
+      "infinitive": "везти'", "translation": "to transport (unidirectional)", "aspect": "impf",
+      "present": { "ya": "везу'", "ty": "везёшь", "on": "везёт", "my": "везём", "vy": "везёте", "oni": "везу'т" },
+      "past": { "m": "вёз", "f": "везла'", "n": "везло'", "pl": "везли'" },
+      "imperative": { "ty": "вези'", "vy": "вези'те" }
     },
     {
       "infinitive": "вести'", "translation": "to lead (unidirectional)", "aspect": "impf",
@@ -78,16 +31,63 @@
       "imperative": { "ty": "води'", "vy": "води'те" }
     },
     {
-      "infinitive": "везти'", "translation": "to transport (unidirectional)", "aspect": "impf",
-      "present": { "ya": "везу'", "ty": "везёшь", "on": "везёт", "my": "везём", "vy": "везёте", "oni": "везу'т" },
-      "past": { "m": "вёз", "f": "везла'", "n": "везло'", "pl": "везли'" },
-      "imperative": { "ty": "вези'", "vy": "вези'те" }
-    },
-    {
       "infinitive": "вози'ть", "translation": "to transport (multidirectional)", "aspect": "impf",
       "present": { "ya": "вожу'", "ty": "во'зишь", "on": "во'зит", "my": "во'зим", "vy": "во'зите", "oni": "во'зят" },
       "past": { "m": "вози'л", "f": "вози'ла", "n": "вози'ло", "pl": "вози'ли" },
       "imperative": { "ty": "вози'", "vy": "вози'те" }
+    },
+    {
+      "infinitive": "говори'ть", "translation": "to speak, to say", "aspect": "impf",
+      "present": { "ya": "говорю'", "ty": "говори'шь", "on": "говори'т", "my": "говори'м", "vy": "говори'те", "oni": "говоря'т" },
+      "past": { "m": "говори'л", "f": "говори'ла", "n": "говори'ло", "pl": "говори'ли" },
+      "imperative": { "ty": "говори'", "vy": "говори'те" }
+    },
+    {
+      "infinitive": "е'здить", "translation": "to go by vehicle (multidirectional)", "aspect": "impf",
+      "present": { "ya": "е'зжу", "ty": "е'здишь", "on": "е'здит", "my": "е'здим", "vy": "е'здите", "oni": "е'здят" },
+      "past": { "m": "е'здил", "f": "е'здила", "n": "е'здило", "pl": "е'здили" },
+      "imperative": { "ty": "е'зди", "vy": "е'здите" }
+    },
+    {
+      "infinitive": "е'хать", "translation": "to go by vehicle (unidirectional)", "aspect": "impf",
+      "present": { "ya": "е'ду", "ty": "е'дешь", "on": "е'дет", "my": "е'дем", "vy": "е'дете", "oni": "е'дут" },
+      "past": { "m": "е'хал", "f": "е'хала", "n": "е'хало", "pl": "е'хали" }
+    },
+    {
+      "infinitive": "идти'", "translation": "to walk, to go on foot (unidirectional)", "aspect": "impf",
+      "present": { "ya": "иду'", "ty": "идёшь", "on": "идёт", "my": "идём", "vy": "идёте", "oni": "иду'т" },
+      "past": { "m": "шёл", "f": "шла", "n": "шло", "pl": "шли" },
+      "imperative": { "ty": "иди'", "vy": "иди'те" }
+    },
+    {
+      "infinitive": "писа'ть", "translation": "to write", "aspect": "impf",
+      "present": { "ya": "пишу'", "ty": "пи'шешь", "on": "пи'шет", "my": "пи'шем", "vy": "пи'шете", "oni": "пи'шут" },
+      "past": { "m": "писа'л", "f": "писа'ла", "n": "писа'ло", "pl": "писа'ли" },
+      "imperative": { "ty": "пиши'", "vy": "пиши'те" }
+    },
+    {
+      "infinitive": "пла'вать", "translation": "to swim (multidirectional)", "aspect": "impf",
+      "present": { "ya": "пла'ваю", "ty": "пла'ваешь", "on": "пла'вает", "my": "пла'ваем", "vy": "пла'ваете", "oni": "пла'вают" },
+      "past": { "m": "пла'вал", "f": "пла'вала", "n": "пла'вало", "pl": "пла'вали" },
+      "imperative": { "ty": "пла'вай", "vy": "пла'вайте" }
+    },
+    {
+      "infinitive": "плыть", "translation": "to swim (unidirectional)", "aspect": "impf",
+      "present": { "ya": "плыву'", "ty": "плывёшь", "on": "плывёт", "my": "плывём", "vy": "плывёте", "oni": "плыву'т" },
+      "past": { "m": "плыл", "f": "плыла'", "n": "плы'ло", "pl": "плы'ли" },
+      "imperative": { "ty": "плыви'", "vy": "плыви'те" }
+    },
+    {
+      "infinitive": "сказа'ть", "translation": "to say (pf)", "aspect": "pf",
+      "present": { "ya": "скажу'", "ty": "ска'жешь", "on": "ска'жет", "my": "ска'жем", "vy": "ска'жете", "oni": "ска'жут" },
+      "past": { "m": "сказа'л", "f": "сказа'ла", "n": "сказа'ло", "pl": "сказа'ли" },
+      "imperative": { "ty": "скажи'", "vy": "скажи'те" }
+    },
+    {
+      "infinitive": "ходи'ть", "translation": "to walk, to go on foot (multidirectional)", "aspect": "impf",
+      "present": { "ya": "хожу'", "ty": "хо'дишь", "on": "хо'дит", "my": "хо'дим", "vy": "хо'дите", "oni": "хо'дят" },
+      "past": { "m": "ходи'л", "f": "ходи'ла", "n": "ходи'ло", "pl": "ходи'ли" },
+      "imperative": { "ty": "ходи'", "vy": "ходи'те" }
     },
     {
       "infinitive": "хоте'ть", "translation": "to want", "aspect": "impf",
@@ -95,33 +95,13 @@
       "past": { "m": "хоте'л", "f": "хоте'ла", "n": "хоте'ло", "pl": "хоте'ли" }
     },
     {
-      "infinitive": "сказа'ть", "translation": "to say (pf)", "aspect": "pf",
-      "present": { "ya": "скажу'", "ty": "ска'жешь", "on": "ска'жет", "my": "ска'жем", "vy": "ска'жете", "oni": "ска'жут" },
-      "past": { "m": "сказа'л", "f": "сказа'ла", "n": "сказа'ло", "pl": "сказа'ли" },
-      "imperative": { "ty": "скажи'", "vy": "скажи'те" }
+      "infinitive": "чита'ть", "translation": "to read", "aspect": "impf",
+      "present": { "ya": "чита'ю", "ty": "чита'ешь", "on": "чита'ет", "my": "чита'ем", "vy": "чита'ете", "oni": "чита'ют" },
+      "past": { "m": "чита'л", "f": "чита'ла", "n": "чита'ло", "pl": "чита'ли" },
+      "imperative": { "ty": "чита'й", "vy": "чита'йте" }
     }
   ],
   "nouns": [
-    {
-      "word": "кни'га", "translation": "book", "gender": "f",
-      "singular": { "nom": "кни'га", "gen": "кни'ги", "dat": "кни'ге", "acc": "кни'гу", "ins": "кни'гой", "prep": "кни'ге" },
-      "plural": { "nom": "кни'ги", "gen": "книг", "dat": "кни'гам", "acc": "кни'ги", "ins": "кни'гами", "prep": "кни'гах" }
-    },
-    {
-      "word": "стол", "translation": "table", "gender": "m",
-      "singular": { "nom": "стол", "gen": "стола'", "dat": "столу'", "acc": "стол", "ins": "столо'м", "prep": "столе'" },
-      "plural": { "nom": "столы'", "gen": "столо'в", "dat": "стола'м", "acc": "столы'", "ins": "стола'ми", "prep": "стола'х" }
-    },
-    {
-      "word": "окно'", "translation": "window", "gender": "n",
-      "singular": { "nom": "окно'", "gen": "окна'", "dat": "окну'", "acc": "окно'", "ins": "окно'м", "prep": "окне'" },
-      "plural": { "nom": "о'кна", "gen": "о'кон", "dat": "о'кнам", "acc": "о'кна", "ins": "о'кнами", "prep": "о'кнах" }
-    },
-    {
-      "word": "друг", "translation": "friend", "gender": "m",
-      "singular": { "nom": "друг", "gen": "дру'га", "dat": "дру'гу", "acc": "дру'га", "ins": "дру'гом", "prep": "дру'ге" },
-      "plural": { "nom": "друзья'", "gen": "друзе'й", "dat": "друзья'м", "acc": "друзе'й", "ins": "друзья'ми", "prep": "друзья'х" }
-    },
     {
       "word": "вре'мя", "translation": "time", "gender": "n",
       "singular": { "nom": "вре'мя", "gen": "вре'мени", "dat": "вре'мени", "acc": "вре'мя", "ins": "вре'менем", "prep": "вре'мени" },
@@ -133,99 +113,9 @@
       "plural": { "nom": "газе'ты", "gen": "газе'т", "dat": "газе'там", "acc": "газе'ты", "ins": "газе'тами", "prep": "газе'тах" }
     },
     {
-      "word": "неде'ля", "translation": "week", "gender": "f",
-      "singular": { "nom": "неде'ля", "gen": "неде'ли", "dat": "неде'ле", "acc": "неде'лю", "ins": "неде'лей", "prep": "неде'ле" },
-      "plural": { "nom": "неде'ли", "gen": "неде'ль", "dat": "неде'лям", "acc": "неде'ли", "ins": "неде'лями", "prep": "неде'лях" }
-    },
-    {
-      "word": "ста'нция", "translation": "station", "gender": "f",
-      "singular": { "nom": "ста'нция", "gen": "ста'нции", "dat": "ста'нции", "acc": "ста'нцию", "ins": "ста'нцией", "prep": "ста'нции" },
-      "plural": { "nom": "ста'нции", "gen": "ста'нций", "dat": "ста'нциям", "acc": "ста'нции", "ins": "ста'нциями", "prep": "ста'нциях" }
-    },
-    {
-      "word": "журна'л", "translation": "magazine", "gender": "m",
-      "singular": { "nom": "журна'л", "gen": "журна'ла", "dat": "журна'лу", "acc": "журна'л", "ins": "журна'лом", "prep": "журна'ле" },
-      "plural": { "nom": "журна'лы", "gen": "журна'лов", "dat": "журна'лам", "acc": "журна'лы", "ins": "журна'лами", "prep": "журна'лах" }
-    },
-    {
-      "word": "студе'нт", "translation": "student", "gender": "m",
-      "singular": { "nom": "студе'нт", "gen": "студе'нта", "dat": "студе'нту", "acc": "студе'нта", "ins": "студе'нтом", "prep": "студе'нте" },
-      "plural": { "nom": "студе'нты", "gen": "студе'нтов", "dat": "студе'нтам", "acc": "студе'нтов", "ins": "студе'нтами", "prep": "студе'нтах" }
-    },
-    {
-      "word": "музе'й", "translation": "museum", "gender": "m",
-      "singular": { "nom": "музе'й", "gen": "музе'я", "dat": "музе'ю", "acc": "музе'й", "ins": "музе'ем", "prep": "музе'е" },
-      "plural": { "nom": "музе'и", "gen": "музе'ев", "dat": "музе'ям", "acc": "музе'и", "ins": "музе'ями", "prep": "музе'ях" }
-    },
-    {
-      "word": "ме'сто", "translation": "place, seat", "gender": "n",
-      "singular": { "nom": "ме'сто", "gen": "ме'ста", "dat": "ме'сту", "acc": "ме'сто", "ins": "ме'стом", "prep": "ме'сте" },
-      "plural": { "nom": "места'", "gen": "мест", "dat": "места'м", "acc": "места'", "ins": "места'ми", "prep": "места'х" }
-    },
-    {
-      "word": "мо'ре", "translation": "sea", "gender": "n",
-      "singular": { "nom": "мо'ре", "gen": "мо'ря", "dat": "мо'рю", "acc": "мо'ре", "ins": "мо'рем", "prep": "мо'ре" },
-      "plural": { "nom": "моря'", "gen": "море'й", "dat": "моря'м", "acc": "моря'", "ins": "моря'ми", "prep": "моря'х" }
-    },
-    {
-      "word": "зда'ние", "translation": "building", "gender": "n",
-      "singular": { "nom": "зда'ние", "gen": "зда'ния", "dat": "зда'нию", "acc": "зда'ние", "ins": "зда'нием", "prep": "зда'нии" },
-      "plural": { "nom": "зда'ния", "gen": "зда'ний", "dat": "зда'ниям", "acc": "зда'ния", "ins": "зда'ниями", "prep": "зда'ниях" }
-    },
-    {
-      "word": "слова'рь", "translation": "dictionary", "gender": "m",
-      "singular": { "nom": "слова'рь", "gen": "словаря'", "dat": "словарю'", "acc": "слова'рь", "ins": "словарём", "prep": "словаре'" },
-      "plural": { "nom": "словари'", "gen": "словаре'й", "dat": "словаря'м", "acc": "словари'", "ins": "словаря'ми", "prep": "словаря'х" }
-    },
-    {
-      "word": "день", "translation": "day", "gender": "m",
-      "singular": { "nom": "день", "gen": "дня", "dat": "дню", "acc": "день", "ins": "днём", "prep": "дне" },
-      "plural": { "nom": "дни", "gen": "дней", "dat": "дням", "acc": "дни", "ins": "дня'ми", "prep": "днях" }
-    },
-    {
-      "word": "учи'тель", "translation": "teacher", "gender": "m",
-      "singular": { "nom": "учи'тель", "gen": "учи'теля", "dat": "учи'телю", "acc": "учи'теля", "ins": "учи'телем", "prep": "учи'теле" },
-      "plural": { "nom": "учителя'", "gen": "учителе'й", "dat": "учителя'м", "acc": "учителе'й", "ins": "учителя'ми", "prep": "учителя'х" }
-    },
-    {
-      "word": "путь", "translation": "way, path", "gender": "m",
-      "singular": { "nom": "путь", "gen": "пути'", "dat": "пути'", "acc": "путь", "ins": "путём", "prep": "пути'" },
-      "plural": { "nom": "пути'", "gen": "путе'й", "dat": "путя'м", "acc": "пути'", "ins": "путя'ми", "prep": "путя'х" }
-    },
-    {
       "word": "дверь", "translation": "door", "gender": "f",
       "singular": { "nom": "дверь", "gen": "две'ри", "dat": "две'ри", "acc": "дверь", "ins": "две'рью", "prep": "две'ри" },
       "plural": { "nom": "две'ри", "gen": "двере'й", "dat": "дверя'м", "acc": "две'ри", "ins": "дверя'ми / дверьми'", "prep": "дверя'х" }
-    },
-    {
-      "word": "ночь", "translation": "night", "gender": "f",
-      "singular": { "nom": "ночь", "gen": "но'чи", "dat": "но'чи", "acc": "ночь", "ins": "но'чью", "prep": "но'чи" },
-      "plural": { "nom": "но'чи", "gen": "ноче'й", "dat": "ноча'м", "acc": "но'чи", "ins": "ноча'ми", "prep": "ноча'х" }
-    },
-    {
-      "word": "тетра'дь", "translation": "notebook", "gender": "f",
-      "singular": { "nom": "тетра'дь", "gen": "тетра'ди", "dat": "тетра'ди", "acc": "тетра'дь", "ins": "тетра'дью", "prep": "тетра'ди" },
-      "plural": { "nom": "тетра'ди", "gen": "тетра'дей", "dat": "тетра'дям", "acc": "тетра'ди", "ins": "тетра'дями", "prep": "тетра'дях" }
-    },
-    {
-      "word": "но'вость", "translation": "news (item)", "gender": "f",
-      "singular": { "nom": "но'вость", "gen": "но'вости", "dat": "но'вости", "acc": "но'вость", "ins": "но'востью", "prep": "но'вости" },
-      "plural": { "nom": "но'вости", "gen": "новосте'й", "dat": "новостя'м", "acc": "но'вости", "ins": "новостя'ми", "prep": "новостя'х" }
-    },
-    {
-      "word": "мать", "translation": "mother", "gender": "f",
-      "singular": { "nom": "мать", "gen": "ма'тери", "dat": "ма'тери", "acc": "мать", "ins": "ма'терью", "prep": "ма'тери" },
-      "plural": { "nom": "ма'тери", "gen": "матере'й", "dat": "матеря'м", "acc": "матере'й", "ins": "матеря'ми", "prep": "матеря'х" }
-    },
-    {
-      "word": "па'па", "translation": "dad", "gender": "m",
-      "singular": { "nom": "па'па", "gen": "па'пы", "dat": "па'пе", "acc": "па'пу", "ins": "па'пой", "prep": "па'пе" },
-      "plural": { "nom": "па'пы", "gen": "пап", "dat": "па'пам", "acc": "пап", "ins": "па'пами", "prep": "па'пах" }
-    },
-    {
-      "word": "мужчи'на", "translation": "man", "gender": "m",
-      "singular": { "nom": "мужчи'на", "gen": "мужчи'ны", "dat": "мужчи'не", "acc": "мужчи'ну", "ins": "мужчи'ной", "prep": "мужчи'не" },
-      "plural": { "nom": "мужчи'ны", "gen": "мужчи'н", "dat": "мужчи'нам", "acc": "мужчи'н", "ins": "мужчи'нами", "prep": "мужчи'нах" }
     },
     {
       "word": "де'душка", "translation": "grandfather", "gender": "m",
@@ -233,17 +123,132 @@
       "plural": { "nom": "де'душки", "gen": "де'душек", "dat": "де'душкам", "acc": "де'душек", "ins": "де'душками", "prep": "де'душках" }
     },
     {
+      "word": "день", "translation": "day", "gender": "m",
+      "singular": { "nom": "день", "gen": "дня", "dat": "дню", "acc": "день", "ins": "днём", "prep": "дне" },
+      "plural": { "nom": "дни", "gen": "дней", "dat": "дням", "acc": "дни", "ins": "дня'ми", "prep": "днях" }
+    },
+    {
+      "word": "друг", "translation": "friend", "gender": "m",
+      "singular": { "nom": "друг", "gen": "дру'га", "dat": "дру'гу", "acc": "дру'га", "ins": "дру'гом", "prep": "дру'ге" },
+      "plural": { "nom": "друзья'", "gen": "друзе'й", "dat": "друзья'м", "acc": "друзе'й", "ins": "друзья'ми", "prep": "друзья'х" }
+    },
+    {
+      "word": "журна'л", "translation": "magazine", "gender": "m",
+      "singular": { "nom": "журна'л", "gen": "журна'ла", "dat": "журна'лу", "acc": "журна'л", "ins": "журна'лом", "prep": "журна'ле" },
+      "plural": { "nom": "журна'лы", "gen": "журна'лов", "dat": "журна'лам", "acc": "журна'лы", "ins": "журна'лами", "prep": "журна'лах" }
+    },
+    {
+      "word": "зда'ние", "translation": "building", "gender": "n",
+      "singular": { "nom": "зда'ние", "gen": "зда'ния", "dat": "зда'нию", "acc": "зда'ние", "ins": "зда'нием", "prep": "зда'нии" },
+      "plural": { "nom": "зда'ния", "gen": "зда'ний", "dat": "зда'ниям", "acc": "зда'ния", "ins": "зда'ниями", "prep": "зда'ниях" }
+    },
+    {
       "word": "и'мя", "translation": "name", "gender": "n",
       "singular": { "nom": "и'мя", "gen": "и'мени", "dat": "и'мени", "acc": "и'мя", "ins": "и'менем", "prep": "и'мени" },
       "plural": { "nom": "имена'", "gen": "имён", "dat": "имена'м", "acc": "имена'", "ins": "имена'ми", "prep": "имена'х" }
+    },
+    {
+      "word": "кни'га", "translation": "book", "gender": "f",
+      "singular": { "nom": "кни'га", "gen": "кни'ги", "dat": "кни'ге", "acc": "кни'гу", "ins": "кни'гой", "prep": "кни'ге" },
+      "plural": { "nom": "кни'ги", "gen": "книг", "dat": "кни'гам", "acc": "кни'ги", "ins": "кни'гами", "prep": "кни'гах" }
     },
     {
       "word": "ко'фе", "translation": "coffee (indeclinable)", "gender": "m",
       "singular": { "nom": "ко'фе", "gen": "ко'фе", "dat": "ко'фе", "acc": "ко'фе", "ins": "ко'фе", "prep": "ко'фе" }
     },
     {
+      "word": "лёд", "translation": "ice", "gender": "m",
+      "singular": { "nom": "лёд", "gen": "льда'", "dat": "льду'", "acc": "лёд", "ins": "льдо'м", "prep": "льду' / льде'" },
+      "plural": { "nom": "льды'", "gen": "льдо'в", "dat": "льда'м", "acc": "льды'", "ins": "льда'ми", "prep": "льда'х" }
+    },
+    {
+      "word": "мать", "translation": "mother", "gender": "f",
+      "singular": { "nom": "мать", "gen": "ма'тери", "dat": "ма'тери", "acc": "мать", "ins": "ма'терью", "prep": "ма'тери" },
+      "plural": { "nom": "ма'тери", "gen": "матере'й", "dat": "матеря'м", "acc": "матере'й", "ins": "матеря'ми", "prep": "матеря'х" }
+    },
+    {
+      "word": "ме'сто", "translation": "place, seat", "gender": "n",
+      "singular": { "nom": "ме'сто", "gen": "ме'ста", "dat": "ме'сту", "acc": "ме'сто", "ins": "ме'стом", "prep": "ме'сте" },
+      "plural": { "nom": "места'", "gen": "мест", "dat": "места'м", "acc": "места'", "ins": "места'ми", "prep": "места'х" }
+    },
+    {
       "word": "метро'", "translation": "metro (indeclinable)", "gender": "n",
       "singular": { "nom": "метро'", "gen": "метро'", "dat": "метро'", "acc": "метро'", "ins": "метро'", "prep": "метро'" }
+    },
+    {
+      "word": "мо'ре", "translation": "sea", "gender": "n",
+      "singular": { "nom": "мо'ре", "gen": "мо'ря", "dat": "мо'рю", "acc": "мо'ре", "ins": "мо'рем", "prep": "мо'ре" },
+      "plural": { "nom": "моря'", "gen": "море'й", "dat": "моря'м", "acc": "моря'", "ins": "моря'ми", "prep": "моря'х" }
+    },
+    {
+      "word": "мужчи'на", "translation": "man", "gender": "m",
+      "singular": { "nom": "мужчи'на", "gen": "мужчи'ны", "dat": "мужчи'не", "acc": "мужчи'ну", "ins": "мужчи'ной", "prep": "мужчи'не" },
+      "plural": { "nom": "мужчи'ны", "gen": "мужчи'н", "dat": "мужчи'нам", "acc": "мужчи'н", "ins": "мужчи'нами", "prep": "мужчи'нах" }
+    },
+    {
+      "word": "музе'й", "translation": "museum", "gender": "m",
+      "singular": { "nom": "музе'й", "gen": "музе'я", "dat": "музе'ю", "acc": "музе'й", "ins": "музе'ем", "prep": "музе'е" },
+      "plural": { "nom": "музе'и", "gen": "музе'ев", "dat": "музе'ям", "acc": "музе'и", "ins": "музе'ями", "prep": "музе'ях" }
+    },
+    {
+      "word": "неде'ля", "translation": "week", "gender": "f",
+      "singular": { "nom": "неде'ля", "gen": "неде'ли", "dat": "неде'ле", "acc": "неде'лю", "ins": "неде'лей", "prep": "неде'ле" },
+      "plural": { "nom": "неде'ли", "gen": "неде'ль", "dat": "неде'лям", "acc": "неде'ли", "ins": "неде'лями", "prep": "неде'лях" }
+    },
+    {
+      "word": "но'вость", "translation": "news (item)", "gender": "f",
+      "singular": { "nom": "но'вость", "gen": "но'вости", "dat": "но'вости", "acc": "но'вость", "ins": "но'востью", "prep": "но'вости" },
+      "plural": { "nom": "но'вости", "gen": "новосте'й", "dat": "новостя'м", "acc": "но'вости", "ins": "новостя'ми", "prep": "новостя'х" }
+    },
+    {
+      "word": "ночь", "translation": "night", "gender": "f",
+      "singular": { "nom": "ночь", "gen": "но'чи", "dat": "но'чи", "acc": "ночь", "ins": "но'чью", "prep": "но'чи" },
+      "plural": { "nom": "но'чи", "gen": "ноче'й", "dat": "ноча'м", "acc": "но'чи", "ins": "ноча'ми", "prep": "ноча'х" }
+    },
+    {
+      "word": "окно'", "translation": "window", "gender": "n",
+      "singular": { "nom": "окно'", "gen": "окна'", "dat": "окну'", "acc": "окно'", "ins": "окно'м", "prep": "окне'" },
+      "plural": { "nom": "о'кна", "gen": "о'кон", "dat": "о'кнам", "acc": "о'кна", "ins": "о'кнами", "prep": "о'кнах" }
+    },
+    {
+      "word": "па'па", "translation": "dad", "gender": "m",
+      "singular": { "nom": "па'па", "gen": "па'пы", "dat": "па'пе", "acc": "па'пу", "ins": "па'пой", "prep": "па'пе" },
+      "plural": { "nom": "па'пы", "gen": "пап", "dat": "па'пам", "acc": "пап", "ins": "па'пами", "prep": "па'пах" }
+    },
+    {
+      "word": "путь", "translation": "way, path", "gender": "m",
+      "singular": { "nom": "путь", "gen": "пути'", "dat": "пути'", "acc": "путь", "ins": "путём", "prep": "пути'" },
+      "plural": { "nom": "пути'", "gen": "путе'й", "dat": "путя'м", "acc": "пути'", "ins": "путя'ми", "prep": "путя'х" }
+    },
+    {
+      "word": "слова'рь", "translation": "dictionary", "gender": "m",
+      "singular": { "nom": "слова'рь", "gen": "словаря'", "dat": "словарю'", "acc": "слова'рь", "ins": "словарём", "prep": "словаре'" },
+      "plural": { "nom": "словари'", "gen": "словаре'й", "dat": "словаря'м", "acc": "словари'", "ins": "словаря'ми", "prep": "словаря'х" }
+    },
+    {
+      "word": "ста'нция", "translation": "station", "gender": "f",
+      "singular": { "nom": "ста'нция", "gen": "ста'нции", "dat": "ста'нции", "acc": "ста'нцию", "ins": "ста'нцией", "prep": "ста'нции" },
+      "plural": { "nom": "ста'нции", "gen": "ста'нций", "dat": "ста'нциям", "acc": "ста'нции", "ins": "ста'нциями", "prep": "ста'нциях" }
+    },
+    {
+      "word": "стол", "translation": "table", "gender": "m",
+      "singular": { "nom": "стол", "gen": "стола'", "dat": "столу'", "acc": "стол", "ins": "столо'м", "prep": "столе'" },
+      "plural": { "nom": "столы'", "gen": "столо'в", "dat": "стола'м", "acc": "столы'", "ins": "стола'ми", "prep": "стола'х" }
+    },
+    {
+      "word": "студе'нт", "translation": "student", "gender": "m",
+      "singular": { "nom": "студе'нт", "gen": "студе'нта", "dat": "студе'нту", "acc": "студе'нта", "ins": "студе'нтом", "prep": "студе'нте" },
+      "plural": { "nom": "студе'нты", "gen": "студе'нтов", "dat": "студе'нтам", "acc": "студе'нтов", "ins": "студе'нтами", "prep": "студе'нтах" }
+    },
+    {
+      "word": "тетра'дь", "translation": "notebook", "gender": "f",
+      "singular": { "nom": "тетра'дь", "gen": "тетра'ди", "dat": "тетра'ди", "acc": "тетра'дь", "ins": "тетра'дью", "prep": "тетра'ди" },
+      "plural": { "nom": "тетра'ди", "gen": "тетра'дей", "dat": "тетра'дям", "acc": "тетра'ди", "ins": "тетра'дями", "prep": "тетра'дях" }
+    },
+    {
+      "word": "учи'тель", "translation": "teacher", "gender": "m",
+      "singular": { "nom": "учи'тель", "gen": "учи'теля", "dat": "учи'телю", "acc": "учи'теля", "ins": "учи'телем", "prep": "учи'теле" },
+      "plural": { "nom": "учителя'", "gen": "учителе'й", "dat": "учителя'м", "acc": "учителе'й", "ins": "учителя'ми", "prep": "учителя'х" }
     }
   ]
 }
