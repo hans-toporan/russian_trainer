@@ -732,7 +732,7 @@ function renderData() {
       file,
       paste,
       h('div', { class: 'row end' },
-        navigator.clipboard?.readText ? h('button', { onclick: pasteAndImport }, 'Paste & import') : null,
+        h('button', { onclick: pasteAndImport }, 'Paste & import'),
         h('button', { class: 'primary', onclick: () => doImport(paste.value) }, 'Import pasted JSON')),
       msg),
     h('div', { class: 'card stack' },
