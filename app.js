@@ -29,7 +29,7 @@ const TYPES = {
   },
   noun: {
     label: 'Noun', plural: 'Nouns', jsonKey: 'nouns',
-    lemmaKey: 'word', metaKey: 'gender',
+    lemmaKey: 'word', metaKey: 'gender', metaQuiz: 'Gender',
     metaOptions: { m: 'masculine', f: 'feminine', n: 'neuter' },
     groups: {
       singular: { title: 'Singular cases', label: 'Singular', forms: CASE_FORMS },
@@ -92,6 +92,7 @@ function accuracy(w) {
 function defaultSettings() {
   const groups = {};
   for (const [t, def] of Object.entries(TYPES)) {
+    if (def.metaQuiz) groups[`${t}.meta`] = true;
     for (const g of Object.keys(def.groups)) groups[`${t}.${g}`] = true;
   }
   return { groups, mode: 'random' };
@@ -234,6 +235,7 @@ function buildPool() {
   for (const [t, def] of Object.entries(TYPES)) {
     const words = db.words.filter(w => w.type === t && !w.inactive).sort(byLemma);
     for (const w of words) {
+      if (def.metaQuiz && w.meta && db.settings.groups[`${t}.meta`]) pool.push({ w, g: 'meta', f: def.metaKey });
       for (const [g, gd] of Object.entries(def.groups)) {
         if (!db.settings.groups[`${t}.${g}`]) continue;
         for (const f of Object.keys(gd.forms)) {
@@ -299,6 +301,14 @@ function renderPractice() {
   setTitle('Practice');
   let current = null;
 
+  const groupToggle = (key, title) => h('label', { class: 'check' },
+    h('input', {
+      type: 'checkbox',
+      checked: !!db.settings.groups[key],
+      onchange: e => { db.settings.groups[key] = e.target.checked; save(); next(); },
+    }),
+    title);
+
   const activeCount = db.words.filter(w => !w.inactive).length;
   const settings = h('details', { class: 'card settings' },
     h('summary', null, 'What to practise'),
@@ -320,16 +330,8 @@ function renderPractice() {
     Object.entries(TYPES).map(([t, def]) =>
       h('fieldset', null,
         h('legend', null, def.plural),
-        Object.entries(def.groups).map(([g, gd]) => {
-          const key = `${t}.${g}`;
-          return h('label', { class: 'check' },
-            h('input', {
-              type: 'checkbox',
-              checked: !!db.settings.groups[key],
-              onchange: e => { db.settings.groups[key] = e.target.checked; save(); next(); },
-            }),
-            gd.title);
-        }))));
+        def.metaQuiz ? groupToggle(`${t}.meta`, def.metaQuiz) : null,
+        Object.entries(def.groups).map(([g, gd]) => groupToggle(`${t}.${g}`, gd.title)))));
 
   const progress = h('span');
   const sessionScore = h('span');
@@ -339,6 +341,7 @@ function renderPractice() {
   const lemma = h('div', { class: 'lemma', lang: 'ru' });
   const translation = h('div', { class: 'translation' });
   const prompt = h('div', { class: 'prompt', lang: 'ru' });
+  const choices = h('div', { class: 'row choices' });
   const input = h('input', {
     type: 'text', lang: 'ru', autocomplete: 'off', autocapitalize: 'off',
     autocorrect: 'off', spellcheck: false, enterkeyhint: 'go', placeholder: 'Type the form…',
@@ -355,7 +358,7 @@ function renderPractice() {
     },
   }, input, h('div', { class: 'row' }, revealBtn, checkBtn));
 
-  const card = h('div', { class: 'card' }, info, lemma, translation, prompt, form, feedback);
+  const card = h('div', { class: 'card' }, info, lemma, translation, prompt, choices, form, feedback);
   const empty = h('div', { class: 'card' });
 
   let pool = [];
@@ -409,28 +412,42 @@ function renderPractice() {
     }
     const { w, g, f } = current;
     const def = TYPES[w.type];
+    const isMeta = g === 'meta';
 
     card.hidden = false;
     empty.hidden = true;
-    info.textContent = [def.label, def.metaOptions[w.meta], groupLabel(w, g)].filter(Boolean).join(' · ');
+    info.textContent = isMeta
+      ? `${def.label} · ${def.metaQuiz}`
+      : [def.label, def.metaOptions[w.meta], groupLabel(w, g)].filter(Boolean).join(' · ');
     lemma.textContent = w.lemma;
     translation.textContent = w.translation;
     prompt.replaceChildren(
-      w.type === 'verb'
-        ? h('span', null, h('b', null, def.groups[g].forms[f]), ' …')
-        : h('span', null, h('b', null, def.groups[g].forms[f]), ` (${groupLabel(w, g).toLowerCase()})`));
+      isMeta
+        ? h('span', null, h('b', null, def.metaQuiz), ' ?')
+        : w.type === 'verb'
+          ? h('span', null, h('b', null, def.groups[g].forms[f]), ' …')
+          : h('span', null, h('b', null, def.groups[g].forms[f]), ` (${groupLabel(w, g).toLowerCase()})`));
+    choices.replaceChildren(...(isMeta
+      ? Object.entries(def.metaOptions).map(([k, v]) =>
+          h('button', { type: 'button', value: k, onclick: () => !current.answered && check(false, k) }, v))
+      : []));
+    choices.hidden = !isMeta;
+    input.hidden = isMeta;
+    checkBtn.hidden = isMeta;
     input.value = '';
     feedback.replaceChildren();
     checkBtn.textContent = 'Check';
     revealBtn.hidden = false;
-    input.focus();
+    if (isMeta) input.blur();
+    else input.focus();
   }
 
-  function check(giveUp) {
-    if (!giveUp && !input.value.trim()) return;
+  function check(giveUp, choice) {
     const { w, g, f } = current;
-    const answer = w.forms[g][f];
-    const ok = !giveUp && isCorrect(input.value, answer);
+    const isMeta = g === 'meta';
+    if (!giveUp && !isMeta && !input.value.trim()) return;
+    const answer = isMeta ? w.meta : w.forms[g][f];
+    const ok = !giveUp && (isMeta ? choice === answer : isCorrect(input.value, answer));
 
     w.stats ||= {};
     const s = (w.stats[`${g}.${f}`] ||= { r: 0, x: 0 });
@@ -447,9 +464,22 @@ function renderPractice() {
 
     current.answered = true;
     checkBtn.textContent = 'Next';
+    checkBtn.hidden = false;
     revealBtn.hidden = true;
+    const verdict = h('div', { class: `verdict ${ok ? 'ok' : 'err'}` }, ok ? '✓ Correct' : giveUp ? 'Answer:' : '✗ Not quite');
+    if (isMeta) {
+      for (const b of choices.children) {
+        b.disabled = true;
+        b.classList.toggle('ok', b.value === answer);
+        b.classList.toggle('err', b.value === choice && !ok);
+      }
+      feedback.replaceChildren(verdict,
+        ok ? null : h('div', { class: 'correct' }, h('span', { lang: 'ru' }, w.lemma), ` — ${TYPES[w.type].metaOptions[answer]}`));
+      checkBtn.focus();
+      return;
+    }
     feedback.replaceChildren(
-      h('div', { class: `verdict ${ok ? 'ok' : 'err'}` }, ok ? '✓ Correct' : giveUp ? 'Answer:' : '✗ Not quite'),
+      verdict,
       ok ? null : h('div', { class: 'correct', lang: 'ru' }, answer),
       formTable(w, g, f, current.seq));
   }

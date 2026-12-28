@@ -22,6 +22,7 @@ The **Practice** tab asks you for one form of one word at a time.
   - After every answer the **full table** for that group (e.g. all present-tense forms) is shown with the asked form highlighted, so you see the pattern.
   - Press *Next* (or Enter again) to get the next question. The keyboard stays open.
 - **Show answer**: reveals the answer if you don't know it. This counts as a wrong answer.
+- **Gender questions** (nouns): shows the noun with three buttons *masculine / feminine / neuter*. The gender is not shown in the question line for these questions. Wrong answers mark your choice in red and the correct gender in green. Results count in the statistics like any other form, so genders you get wrong come up more often. In *In order* mode the gender is asked first for each noun. Nouns without a gender are skipped.
 - **Lenient checking**. When comparing your answer the app ignores:
   - upper/lower case and extra spaces
   - stress marks (e.g. `пи́шет` = `пишет`), so stress is shown on words and answers but **never required** when typing
@@ -46,7 +47,7 @@ The **Practice** tab asks you for one form of one word at a time.
   - which **words** are active (shows "X of Y active", *Choose words* opens the Words tab)
   - the categories:
     - Verbs: *Present / Future*, *Past*, *Imperative*
-    - Nouns: *Singular cases*, *Plural cases*
+    - Nouns: *Gender*, *Singular cases*, *Plural cases*
 
   The selection is remembered. Forms that are empty for a word are skipped.
 
@@ -76,7 +77,7 @@ For **perfective verbs** the "Present" group is labelled **Future**, because per
 - **Import pasted JSON**: paste JSON text into the box and press *Import pasted JSON*.
 - **Merging**: a word whose dictionary form already exists (same type) is **updated**, and new words are **added**. Your practice statistics for existing words are kept. The app tells you how many words were added, updated and skipped.
 - **Export JSON**: saves all words **including practice statistics** in the same format. On the iPhone this opens the share sheet (save to Files, AirDrop, mail, …). Use it as a **backup**.
-- **Load sample verbs & nouns**: imports 17 verbs (incl. the verbs of motion идти/ходить, ехать/ездить, …) and 5 nouns (книга, стол, окно, друг, время), all with stress marks. Loading them again updates existing sample words with the stress marks and keeps your statistics.
+- **Load sample verbs & nouns**: imports 17 verbs (incl. the verbs of motion идти/ходить, ехать/ездить, …) and 29 nouns, all with stress marks. The nouns cover the regular gender endings (газета, неделя, журнал, музей, место, море, здание, …) as well as the exceptions: masculine and feminine -ь nouns (словарь, день, учитель, путь / дверь, ночь, тетрадь, новость, мать), masculine nouns in -а (папа, мужчина, дедушка), neuter -мя nouns (время, имя) and indeclinable loanwords (кофе, метро). Loading them again updates existing sample words with the stress marks and keeps your statistics.
 - **Reset statistics**: clears all right/wrong counters but keeps the words.
 - **Delete all words**: removes everything (asks for confirmation first).
 

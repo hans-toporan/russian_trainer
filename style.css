@@ -25,6 +25,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; }
 body {
   font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -115,6 +116,11 @@ button.small { padding: 4px 10px; font-size: 14px; }
 .prompt { font-size: 20px; margin: 14px 0 10px; }
 .prompt b { color: var(--accent); }
 .answer input { font-size: 22px; }
+.choices { flex-wrap: wrap; margin-bottom: 4px; }
+.choices button { flex: 1; }
+.choices button:disabled { opacity: 1; color: var(--muted); }
+.choices button.ok { border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.choices button.err { border-color: var(--err); color: var(--err); }
 .answer .row { margin-top: 10px; justify-content: flex-end; }
 
 .feedback { margin-top: 12px; }
