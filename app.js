@@ -358,7 +358,8 @@ function renderPractice() {
     },
   }, input, h('div', { class: 'row' }, revealBtn, checkBtn));
 
-  const card = h('div', { class: 'card' }, info, lemma, translation, prompt, choices, form, feedback);
+  const rule = h('div', { class: 'feedback' });
+  const card = h('div', { class: 'card' }, info, lemma, translation, prompt, choices, form, feedback, rule);
   const empty = h('div', { class: 'card' });
 
   let pool = [];
@@ -436,6 +437,7 @@ function renderPractice() {
     checkBtn.hidden = isMeta;
     input.value = '';
     feedback.replaceChildren();
+    rule.replaceChildren(ruleSection(w, isMeta ? undefined : [g]));
     checkBtn.textContent = 'Check';
     revealBtn.hidden = false;
     if (isMeta) input.blur();
@@ -474,16 +476,14 @@ function renderPractice() {
         b.classList.toggle('err', b.value === choice && !ok);
       }
       feedback.replaceChildren(verdict,
-        ok ? null : h('div', { class: 'correct' }, h('span', { lang: 'ru' }, w.lemma), ` — ${TYPES[w.type].metaOptions[answer]}`),
-        ruleSection(w));
+        ok ? null : h('div', { class: 'correct' }, h('span', { lang: 'ru' }, w.lemma), ` — ${TYPES[w.type].metaOptions[answer]}`));
       checkBtn.focus();
       return;
     }
     feedback.replaceChildren(
       verdict,
       ok ? null : h('div', { class: 'correct', lang: 'ru' }, answer),
-      formTable(w, g, f, current.seq),
-      ruleSection(w, [g]));
+      formTable(w, g, f, current.seq));
   }
 
   $main.append(settings, score, card, empty);
