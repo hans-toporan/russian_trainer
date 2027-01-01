@@ -474,14 +474,16 @@ function renderPractice() {
         b.classList.toggle('err', b.value === choice && !ok);
       }
       feedback.replaceChildren(verdict,
-        ok ? null : h('div', { class: 'correct' }, h('span', { lang: 'ru' }, w.lemma), ` — ${TYPES[w.type].metaOptions[answer]}`));
+        ok ? null : h('div', { class: 'correct' }, h('span', { lang: 'ru' }, w.lemma), ` — ${TYPES[w.type].metaOptions[answer]}`),
+        ruleSection(w));
       checkBtn.focus();
       return;
     }
     feedback.replaceChildren(
       verdict,
       ok ? null : h('div', { class: 'correct', lang: 'ru' }, answer),
-      formTable(w, g, f, current.seq));
+      formTable(w, g, f, current.seq),
+      ruleSection(w, [g]));
   }
 
   $main.append(settings, score, card, empty);
@@ -566,6 +568,7 @@ function renderEdit(id) {
           h('legend', null, gd.title),
           Object.entries(gd.forms).map(([f, label]) => field(label, ruInput(`${g}.${f}`, w.forms[g]?.[f]))))),
       h('p', { class: 'muted' }, 'Tip: separate alternative answers with "/". Mark stress with an apostrophe after the vowel (чита\'ть → чита́ть). Stress marks are shown but never required when answering.'),
+      existing ? ruleSection(existing) : null,
       h('div', { class: 'row end' },
         existing ? h('button', { type: 'button', class: 'danger', onclick: remove }, 'Delete') : null,
         h('button', { type: 'button', onclick: () => show('words') }, 'Cancel'),
@@ -657,6 +660,77 @@ function aiPrompt(type, words) {
   ].join('\n');
 }
 
+// Prompt asking an AI which rule (and exceptions) the word's conjugation/declension follows.
+function rulePrompt(w, groups = Object.keys(TYPES[w.type].groups)) {
+  const def = TYPES[w.type];
+  const isVerb = w.type === 'verb';
+  const kind = isVerb ? 'conjugation' : 'declension';
+  const desc = [w.translation && `"${w.translation}"`, def.metaOptions[w.meta]].filter(Boolean).join(', ');
+  const forms = groups.filter(g => w.forms[g]).map(g =>
+    `${groupLabel(w, g)}: ` + Object.entries(def.groups[g].forms)
+      .filter(([f]) => w.forms[g][f])
+      .map(([f, label]) => `${label} ${w.forms[g][f]}`).join(', '));
+  const questions = isVerb
+    ? [
+        '- Which conjugation (1st or 2nd) and which verb class/pattern does it follow?',
+        '- Is it fully regular, regular with exceptions, or irregular? Name the rule and point out exactly which forms deviate and why.',
+        '- Stem changes or consonant alternations (e.g. с→ш, б→бл), and the stress pattern (fixed or shifting).',
+        '- How the past tense and imperative are formed, and anything unusual about them.',
+      ]
+    : [
+        '- Which declension (1st, 2nd or 3rd) and stem type (hard, soft, mixed) does it follow?',
+        '- Is it fully regular, regular with exceptions, or irregular? Name the rule and point out exactly which forms deviate and why.',
+        '- Relevant spelling rules, fleeting vowels, animacy (accusative), and the stress pattern (fixed or shifting).',
+        '- Anything special about the plural (irregular stem, genitive plural ending).',
+      ];
+  return [
+    `Explain the ${kind} of the Russian ${def.label.toLowerCase()} "${w.lemma}"${desc ? ` (${desc})` : ''}` +
+      (groups.length === 1 ? `, focusing on the ${groupLabel(w, groups[0]).toLowerCase()} forms.` : '.'),
+    '',
+    'Forms (stress marked):',
+    ...forms,
+    '',
+    'Please explain:',
+    ...questions,
+    '- A few common words that follow the same pattern, as a memory aid.',
+    '- If any of the forms above look wrong, say so.',
+    '',
+    'Answer in English, concisely, with short examples.',
+  ].join('\n');
+}
+
+// Copy (or share) an AI prompt; falls back to showing it in a textarea.
+function promptButtons(getText, msg) {
+  const copy = async () => {
+    const text = getText();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      msg.textContent = 'Prompt copied. Paste it into your AI.';
+      msg.className = 'msg ok';
+    } catch {
+      msg.replaceChildren(h('textarea', { rows: 8, readOnly: true, value: text }));
+      msg.className = 'msg';
+    }
+  };
+  const share = async () => {
+    const text = getText();
+    if (!text) return;
+    try { await navigator.share({ text }); } catch { /* cancelled */ }
+  };
+  return h('div', { class: 'row end' },
+    navigator.share ? h('button', { type: 'button', onclick: share }, 'Share prompt') : null,
+    h('button', { type: 'button', onclick: copy }, 'Copy prompt'));
+}
+
+function ruleSection(w, groups) {
+  const msg = h('p', { class: 'msg' });
+  return h('div', { class: 'stack' },
+    h('p', { class: 'muted' }, `Ask an AI which rule this ${w.type === 'verb' ? 'conjugation' : 'declension'} follows, and any exceptions:`),
+    promptButtons(() => rulePrompt(w, groups), msg),
+    msg);
+}
+
 // AI replies are often wrapped in ```json fences or surrounded by text.
 function extractJson(text) {
   const start = text.search(/[\[{]/);
@@ -707,23 +781,6 @@ function renderData() {
     if (!aiWords.value.trim()) { aiMsg.textContent = 'Enter one or more words first.'; aiMsg.className = 'msg err'; return null; }
     return aiPrompt(aiType.value, aiWords.value);
   };
-  const aiDone = text => { aiMsg.textContent = text; aiMsg.className = 'msg ok'; };
-  const copyPrompt = async () => {
-    const text = aiText();
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      aiDone('Prompt copied. Paste it into your AI, then paste its answer into the Import box above.');
-    } catch {
-      aiMsg.replaceChildren(h('textarea', { rows: 8, readOnly: true, value: text }));
-      aiMsg.className = 'msg';
-    }
-  };
-  const sharePrompt = async () => {
-    const text = aiText();
-    if (!text) return;
-    try { await navigator.share({ text }); } catch { /* cancelled */ }
-  };
 
   $main.append(
     h('div', { class: 'card stack' },
@@ -739,9 +796,8 @@ function renderData() {
       h('h2', null, 'Ask an AI'),
       h('p', { class: 'muted' }, 'Creates a prompt with an example word, so an AI (e.g. Google AI mode, ChatGPT) can produce JSON you can paste above.'),
       h('div', { class: 'row' }, aiType, aiWords),
-      h('div', { class: 'row end' },
-        navigator.share ? h('button', { onclick: sharePrompt }, 'Share prompt') : null,
-        h('button', { class: 'primary', onclick: copyPrompt }, 'Copy prompt')),
+      promptButtons(aiText, aiMsg),
+      h('p', { class: 'muted' }, 'Paste the AI\'s answer into the Import box above.'),
       aiMsg),
     h('div', { class: 'card stack' },
       h('h2', null, 'Export / backup'),
